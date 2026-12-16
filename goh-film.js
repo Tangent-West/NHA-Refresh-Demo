@@ -5,7 +5,7 @@
     videoId: 'IXEIVMaMOfk',
     youtubeURL: 'https://www.youtube.com/watch?v=IXEIVMaMOfk',
     title: 'Homegrown. American made.',
-    thumbnailURL: 'https://i.ytimg.com/vi/IXEIVMaMOfk/hqdefault.jpg',
+    thumbnailURL: 'https://i.ytimg.com/vi/IXEIVMaMOfk/maxresdefault.jpg',
     embedEnabled: true,
   });
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -15,11 +15,11 @@
 
   function markup({foundingCTA = true} = {}) {
     const id = 'nha-goh-film-' + ++serial;
-    const image = `<img src="${esc(config.thumbnailURL)}" alt="" width="480" height="360" loading="lazy" decoding="async">`;
+    const image = `<img src="${esc(config.thumbnailURL)}" alt="" width="1280" height="720" loading="lazy" decoding="async">`;
     const launch = config.embedEnabled
       ? `<button type="button" class="nha-goh-film__launch" data-nha-goh-open aria-controls="${id}-slot" aria-label="Watch ${esc(config.title)}">${image}<span class="nha-goh-film__watch">${playIcon}<span>Watch film</span></span></button>`
       : `<a class="nha-goh-film__launch" href="${config.youtubeURL}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${esc(config.title)} on YouTube (opens in a new tab)">${image}<span class="nha-goh-film__watch">${playIcon}<span>Watch film on YouTube</span></span></a>`;
-    return `<section class="nha-goh-film" aria-labelledby="${id}-title" data-nha-goh-film><div class="nha-goh-film__copy"><p class="nha-goh-film__eyebrow">The Goodness of Hemp</p><h2 id="${id}-title">${esc(config.title)}</h2><p>A story of American farming, hemp and manufacturing. See the possibilities behind the industry we are building together.</p>${foundingCTA ? '<a class="nha-goh-film__founding" href="#policy">Become a founding member of NHA <span aria-hidden="true">↗</span></a>' : ''}</div><div class="nha-goh-film__media"><div id="${id}-slot" class="nha-goh-film__slot" data-nha-goh-slot>${launch}</div><div class="nha-goh-film__caption"><span>A Goodness of Hemp film</span><a href="${config.youtubeURL}" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="nha-goh-film__sr"> (opens in a new tab)</span></a></div></div></section>`;
+    return `<section class="nha-goh-film" aria-labelledby="${id}-title" data-nha-goh-film><div class="nha-goh-film__copy"><p class="nha-goh-film__eyebrow">The Goodness of Hemp</p><h2 id="${id}-title">${esc(config.title)}</h2><p>A story of American farming, hemp and manufacturing. See the possibilities behind the industry we are building together.</p>${foundingCTA ? '<a class="nha-goh-film__founding" href="#policy">Become a founding member of NHA <span aria-hidden="true">↗</span></a>' : ''}</div><div class="nha-goh-film__media"><div id="${id}-slot" class="nha-goh-film__slot" data-nha-goh-slot>${launch}</div><div class="nha-goh-film__caption"><span class="nha-goh-film__credit">A Goodness of Hemp film</span><a href="${config.youtubeURL}" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="nha-goh-film__sr"> (opens in a new tab)</span></a></div></div></section>`;
   }
 
   function stop({focus = false} = {}) {
@@ -32,6 +32,7 @@
     if (!container?.isConnected) return;
     stop();
     const original = container.innerHTML;
+    const caption = trigger.closest('[data-nha-goh-film]')?.querySelector('.nha-goh-film__caption');
     const panel = document.createElement('div');
     panel.className = 'nha-goh-film__player';
     const frame = document.createElement('iframe');
@@ -44,14 +45,19 @@
     close.type = 'button';
     close.className = 'nha-goh-film__close';
     close.textContent = 'Close film';
-    panel.append(frame, close);
+    panel.append(frame);
     container.replaceChildren(panel);
+    // Keep the close action beside the fallback link, outside the full 16:9 film.
+    // It must not obscure the provider's own titles or native player controls.
+    if (caption) caption.insertBefore(close, caption.querySelector('a'));
+    else panel.append(close);
     let closed = false;
     const controller = {container, close({focus = false} = {}) {
       if (closed) return;
       closed = true;
       // Removing the iframe ends playback, including sound, without a cross-origin API.
       frame.removeAttribute('src');
+      close.remove();
       container.innerHTML = original;
       if (active === controller) active = null;
       if (focus && container.isConnected) container.querySelector('[data-nha-goh-open]')?.focus({preventScroll:true});

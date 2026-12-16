@@ -4,7 +4,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const text = value => typeof value === 'string' ? value.trim() : '';
   const collections = [
-    ['all','All moments'], ['national-mall','National Mall'], ['climate','Policy & climate'],
+    ['all','All moments'], ['summit-collaboration','Summits & collaboration'], ['national-mall','National Mall'], ['climate','Policy & climate'],
     ['trade-shows','Trade shows'], ['farm-aid','Farm Aid'], ['international','International visits'], ['archive','From the archive'],
   ];
   const collectionId = value => collections.some(([id]) => id === value) ? value : 'all';
@@ -49,16 +49,22 @@
   }
   function feature(item) {
     if (!item) return '';
-    return '<figure class="nha-gallery__feature" data-nha-gallery-feature>' + openLink(item,image(item,{full:true,eager:true}) + '<span class="nha-gallery__expand">' + expandIcon + '<span class="nha-gallery__sr">View full image</span></span>','nha-gallery__open nha-gallery__feature-photo') + '<figcaption><p class="nha-gallery__eyebrow">In the public eye</p><h2>' + esc(item.title) + '</h2><p class="nha-gallery__caption">' + esc(item.caption) + '</p><p class="nha-gallery__date">' + dateLabel(item) + '</p>' + source(item) + '<a class="nha-gallery__collection-link" href="#gallery/national-mall" data-nha-gallery-filter="national-mall">Explore the National Mall <span aria-hidden="true">↗</span></a></figcaption></figure>';
+    const collection = collectionId(item.collection);
+    return '<figure class="nha-gallery__feature" data-nha-gallery-feature>' + openLink(item,image(item,{full:true,eager:true}) + '<span class="nha-gallery__expand">' + expandIcon + '<span class="nha-gallery__sr">View full image</span></span>','nha-gallery__open nha-gallery__feature-photo') + '<figcaption><p class="nha-gallery__eyebrow">' + esc(text(item.featureLabel) || 'In the public eye') + '</p><h2>' + esc(item.title) + '</h2><p class="nha-gallery__caption">' + esc(item.caption) + '</p><p class="nha-gallery__date">' + dateLabel(item) + '</p>' + source(item) + '<a class="nha-gallery__collection-link" href="' + route(collection) + '" data-nha-gallery-filter="' + collection + '">Explore ' + esc(label(collection).toLowerCase()) + ' <span aria-hidden="true">↗</span></a></figcaption></figure>';
   }
   const results = (rows,collection) => {
     const lead = rows.find(item => item.featured);
-    return selected(rows,collection).filter(item => collection !== 'all' || item !== lead).map(card).join('');
+    return selected(rows,collection).filter(item => collection !== 'all' || (item !== lead && item.kind !== 'archive')).map(card).join('');
   };
+  function historical(rows) {
+    const programs = rows.filter(item => item.kind === 'archive');
+    if (!programs.length) return '';
+    return '<section class="nha-gallery__historical" aria-labelledby="nha-gallery-historical-title"><div class="nha-gallery__historical-heading"><p class="nha-gallery__eyebrow">Historical materials</p><h2 id="nha-gallery-historical-title">Hemp Pavilion · 2018 archive</h2><p>Preserved event flyers document an earlier chapter of NHA’s work. Their printed contacts and schedules are historical.</p></div><div class="nha-gallery__historical-grid">' + programs.map(card).join('') + '</div></section>';
+  }
   function markup(value = 'all') {
     const rows = items(),collection = collectionId(value),count = selected(rows,collection).length;
     const filters = collections.filter(([id]) => id === 'all' || selected(rows,id).length).map(([id,name]) => '<a href="' + route(id) + '" data-nha-gallery-filter="' + id + '"' + (id === collection ? ' aria-current="page"' : '') + '>' + esc(name) + '<span>' + selected(rows,id).length + '</span></a>').join('');
-    return '<section class="nha-gallery" data-nha-gallery data-collection="' + collection + '" aria-labelledby="nha-gallery-title"><div class="nha-gallery__inner"><div class="nha-gallery__heading"><div><p class="nha-gallery__eyebrow"><a href="#about">About NHA</a> / Gallery</p><h1 id="nha-gallery-title">Years in action.</h1></div><p class="nha-gallery__intro">On the National Mall, at Farm Aid and around the world. Explore the people, demonstrations and conversations that bring American hemp forward.</p></div><div data-nha-gallery-feature-host' + (collection !== 'all' ? ' hidden' : '') + '>' + feature(rows.find(item => item.featured)) + '</div><nav class="nha-gallery__filters" aria-label="Gallery collections">' + filters + '</nav><div class="nha-gallery__results-bar"><h2 data-nha-gallery-heading>' + esc(label(collection)) + '</h2><p data-nha-gallery-count role="status" aria-live="polite" aria-atomic="true">' + count + ' archive images</p></div><div class="nha-gallery__grid" data-nha-gallery-grid>' + (results(rows,collection) || '<p class="nha-gallery__empty">More moments are being added to this collection.</p>') + '</div><p class="nha-gallery__closing">The work continues. <a href="#join">Be part of NHA’s next chapter <span aria-hidden="true">↗</span></a></p></div></section>';
+    return '<section class="nha-gallery" data-nha-gallery data-collection="' + collection + '" aria-labelledby="nha-gallery-title"><div class="nha-gallery__inner"><div class="nha-gallery__heading"><div><p class="nha-gallery__eyebrow"><a href="#about">About NHA</a> / Gallery</p><h1 id="nha-gallery-title">Years in action.</h1></div><p class="nha-gallery__intro">Events NHA has joined, organized or supported, alongside growers, manufacturers and industry partners. Explore the people, demonstrations and conversations behind American hemp.</p></div><div data-nha-gallery-feature-host' + (collection !== 'all' ? ' hidden' : '') + '>' + feature(rows.find(item => item.featured)) + '</div><nav class="nha-gallery__filters" aria-label="Gallery collections">' + filters + '</nav><div class="nha-gallery__results-bar"><h2 data-nha-gallery-heading>' + esc(label(collection)) + '</h2><p data-nha-gallery-count role="status" aria-live="polite" aria-atomic="true">' + count + ' archive images</p></div><div class="nha-gallery__grid" data-nha-gallery-grid>' + (results(rows,collection) || '<p class="nha-gallery__empty">More moments are being added to this collection.</p>') + '</div><div data-nha-gallery-historical-host' + (collection !== 'all' ? ' hidden' : '') + '>' + (collection === 'all' ? historical(rows) : '') + '</div><p class="nha-gallery__closing">The work continues. <a href="#join">Be part of NHA’s next chapter <span aria-hidden="true">↗</span></a></p></div></section>';
   }
   let active = null,serial = 0;
   function stop({focus = false} = {}) { active?.close({focus}); }
@@ -72,6 +78,9 @@
     host.dataset.collection = collection;
     host.querySelector('[data-nha-gallery-feature-host]').hidden = collection !== 'all';
     host.querySelector('[data-nha-gallery-grid]').innerHTML = results(rows,collection);
+    const archive = host.querySelector('[data-nha-gallery-historical-host]');
+    archive.hidden = collection !== 'all';
+    archive.innerHTML = collection === 'all' ? historical(rows) : '';
     host.querySelector('[data-nha-gallery-heading]').textContent = label(collection);
     host.querySelector('[data-nha-gallery-count]').textContent = label(collection) + ' · ' + selected(rows,collection).length + ' archive images';
     host.querySelectorAll('.nha-gallery__filters [data-nha-gallery-filter]').forEach(link => {
