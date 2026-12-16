@@ -1,0 +1,59 @@
+.mapFrame{display:flex;flex-direction:column;flex:1;position:relative;min-width:0;min-height:0;background:#e2eff7}
+.mapFrame #map,.mapFrame #chart{display:block;width:100%;aspect-ratio:1230/790;user-select:none}
+.mapFrame.railFrame .zoom,.mapFrame.railFrame~.zoom{display:none}
+.mapTools{display:flex;align-items:center;background:#fff;border-bottom:1px solid #d0dfd7;padding:5px 10px;gap:5px;color:#064532;flex-shrink:0}
+body .mapTools button,body .mapDialog button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:650 14px/1.25 Inter,Arial,sans-serif;color:#074632;background:white;border:1px solid #bbd0c7;min-height:44px;min-width:44px;padding:8px 12px;margin:0;cursor:pointer;border-radius:5px}
+body .mapTools .mapBtn svg,body .mapDialog .mapBtn svg{width:20px;height:20px;display:block;margin:0;background:transparent}
+body .mapTools .mapBtn-expand{margin-left:auto;border-color:transparent}
+body .mapTools button:not(:disabled):hover,body .mapDialog button:not(:disabled):hover{background:#eaf5d7;color:#074632}
+body .mapTools button:disabled{opacity:.42;cursor:default}
+body .mapFrame.mapCanPan :is(#map,#chart,#atlas){cursor:grab;touch-action:none}
+body .mapFrame.mapDragging :is(#map,#chart,#atlas),body .mapFrame.mapDragging svg *{cursor:grabbing!important}
+body .mapFrame svg:focus-visible{outline-offset:-3px}
+html.mapModalOpen{overflow:hidden}
+body .mapDialog{padding:0;margin:auto;max-width:100%;width:100%;max-height:none;height:100vh;height:100dvh;border:0;overflow:auto;color:#073f30;background:white;overscroll-behavior:contain}
+body .mapDialog::backdrop{background:#063d31}
+body .mapDialog[open]{display:flex;flex-direction:column}
+.mapDialog .mapHeading,.mapDialog .mapSummary,.mapDialog .mapPickers{display:flex;align-items:center;gap:12px;padding:10px clamp(12px,3vw,50px);justify-content:space-between}
+.mapDialog .mapHeading{background:#074632;color:white;padding-top:max(8px,env(safe-area-inset-top));flex-shrink:0}
+body .mapDialog .mapTitle{font:700 clamp(18px,2.2vw,25px)/1.2 Inter,Arial,sans-serif;letter-spacing:-.035em;color:white;margin:0}
+body .mapDialog .mapBtn-close{color:white;background:transparent;border-color:#84ad9d}
+body .mapDialog .mapPickers{justify-content:flex-start;border-bottom:1px solid #d0dfd7}
+.mapDialog .mapPickerLabel{display:block;flex:1;min-width:0;color:#064532;font-size:14px;font-weight:600;max-width:44em}
+body .mapDialog .mapPicker{display:block;color:#073f30;margin:3px 0 0;padding:8px 12px;max-width:100%;width:100%;font:500 16px/1.4 Inter,Arial,sans-serif;border:1px solid #b8cfc3;background:#fff;border-radius:3px;min-height:44px}
+.mapDialog .mapModes{display:flex;gap:4px;align-self:flex-end}
+body .mapDialog button.mapMode[aria-pressed=true],body .mapDialog button.mapReview{background:#074632;color:white;border-color:#074632}
+body .mapDialog .mapFrame{min-height:250px}
+body .mapDialog .mapFrame>.map{min-height:180px}
+body .mapDialog .mapFrame :is(#map,#chart){position:absolute;inset:0;display:block;max-height:none;height:100%;width:100%;aspect-ratio:auto;background:transparent}
+body .mapDialog .mapFrame .mapTools{position:absolute;top:16px;right:clamp(10px,2vw,26px);z-index:2;flex-direction:column;border-radius:8px;padding:4px;border:1px solid #afc8bc;box-shadow:0 4px 14px #16382812;gap:0}
+body .mapDialog .mapTools .mapBtn{width:44px;border:0;border-radius:3px;min-height:44px;padding:0}
+body .mapDialog .mapTools .mapBtn-expand,.mapDialog .mapTools .mapBtn span{display:none}
+body .mapDialog .mapSummary{font-size:15px;font-weight:600;padding-bottom:max(12px,env(safe-area-inset-bottom));flex-shrink:0}
+.mapDialog button.mapReview{flex-shrink:0}
+body .mapDialog .mapCaption{line-height:1.5}
+body .mapDialog .mapFrame .mapchoice{cursor:pointer}
+@media(max-width:650px){
+ .mapTools{padding:4px;gap:3px}
+ body .mapTools button{padding:6px 7px;font-size:14px}
+ body .mapTools .mapBtn-target span{display:none}
+ body .mapDialog .mapPickers{gap:7px}
+ body .mapDialog .mapModes{flex-direction:column;gap:2px}
+ body .mapDialog .mapModes button{min-height:36px;padding:3px 8px}
+ body .mapDialog .mapFrame .mapTools{flex-direction:row;top:auto;bottom:10px;left:50%;right:auto;transform:translateX(-50%)}
+ body .mapDialog .railFrame .mapTools{top:12px;right:8px;left:auto;transform:none;bottom:auto}
+ body .mapDialog .railFrame #overview{left:8px;top:14px;padding:6px 10px;font-size:13px;max-width:46%}
+ body .mapDialog .mapSummary{font-size:14px}
+}
+@media(max-width:365px){body .mapTools .mapBtn-expand span{display:none}}
+@media(max-height:520px) and (orientation:landscape){
+ body .mapDialog .mapHeading{padding:5px 10px}
+ body .mapDialog .mapSummary{padding:4px 10px}
+ body .mapDialog .mapPickers{padding:4px 10px;gap:6px}
+ body .mapDialog .mapPickerLabel{display:flex;align-items:center;gap:8px}
+ body .mapDialog .mapPickerLabel select{min-width:0;margin:0}
+ body .mapDialog .mapModes{flex-direction:row}
+ body .mapDialog .mapFrame{min-height:183px}
+ body .mapDialog .mapFrame .mapTools{flex-direction:row;top:8px;right:8px;left:auto;transform:none;bottom:auto}
+}
+@media print{body .mapFrame .mapTools{display:none}}

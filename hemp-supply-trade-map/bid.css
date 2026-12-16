@@ -1,0 +1,97 @@
+*{box-sizing:border-box}
+#bidPage{max-width:1440px}
+#bidPage [hidden]{display:none!important}
+#bidPage :is(aside,section,details,.bidFields>*,.bidGrid>*){min-width:0}
+#bidPage :is(p,h1,h2){margin:0}
+#bidPage p{line-height:1.55}
+#bidPage a{color:#075744;text-underline-offset:3px;font-weight:650}
+#bidPage :is(button,summary,select){cursor:pointer}
+#bidPage svg{flex:none;display:inline-block;vertical-align:middle}
+#bidPage h1{font-size:clamp(2rem,4vw,3.6rem)}
+#bidPage h2{font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.22;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+#bidPage h2 span{background:#e0f89f;color:#073f30;border-radius:100%;min-width:32px;height:32px;display:grid;place-items:center;font-size:1.05rem}
+#bidPage button,#bidPage .bidReview,#bidPage .bidHistory,#bidPage #openSite{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;padding:10px 13px;color:#074632;border:1px solid #aac1b6;min-height:44px;font:650 .94rem/1.3 Inter,Arial,sans-serif;text-decoration:none}
+.bidHeading,.termActions,.programMeta,#trackRow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.bidHeading{padding:28px 0 22px}
+.bidGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(365px,1fr);gap:20px;align-items:start}
+.requestBox{border:1px solid #c5d6cc;padding:clamp(18px,2vw,30px);background:white;margin-bottom:18px}
+.bidFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}
+.bidWide{grid-column:1/-1}
+.bidFields label{font-size:.92rem;font-weight:650;color:#153d32}
+.bidFields :is(input,select,textarea){display:block;min-height:48px;width:100%;margin-top:5px;padding:10px 12px;border:1px solid #9aafa6;color:#102f26;background:white;font:400 1rem/1.45 Inter,Arial,sans-serif}
+.bidFields select{appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='m2 2 6 6 6-6' fill='none' stroke='%23074332' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
+.bidFields textarea{resize:vertical;min-height:90px}
+.bidFields ::placeholder{color:#61766f;opacity:1}
+#bidPage .warning,#notice:not(:empty){color:#8c421c;font-size:.9rem;margin-top:10px}
+#program{background:#f1f6ed;padding:10px 14px;font-size:.91rem}
+#program .indStatus{margin:0 0 8px}
+#program p{margin-bottom:8px}
+#bidPage summary{font-size:1rem;display:flex;align-items:center;gap:8px;color:#074632;font-weight:650;list-style:none;min-height:44px}
+#bidPage summary::-webkit-details-marker{display:none}
+#bidPage summary:after{margin-left:auto;content:"";flex:none;width:8px;height:8px;border:solid #074632;border-width:0 2px 2px 0;transform:translate(-3px,-2px) rotate(45deg)}
+#bidPage details[open]>summary:after{transform:translate(-3px,2px) rotate(225deg)}
+#bidPage #program summary{font-size:.9rem;min-height:38px}
+#bidPage details:not(#program details){border-top:1px solid #c9d8d0;margin-top:15px;padding-top:5px}
+#bidPage details .bidFields{margin-top:10px}
+#bidPage .hint,#bidPage .trackingHint{font-size:.89rem;color:#47605a;margin-top:9px;line-height:1.5}
+#matches{margin-top:12px;max-height:265px;overflow:auto;overscroll-behavior:contain;border:1px solid #cbdbd2;background:#fff}
+#bidPage #matches button{width:100%;min-height:62px;border:0;border-bottom:1px solid #ccdbd2;display:flex;gap:10px;justify-content:space-between;text-align:left}
+#bidPage #matches button:focus-visible{outline-offset:-3px}
+#bidPage #matches button[aria-pressed=true]{background:#e5f6c2}
+#matches .matchName>span:not(.indStatus){display:block;color:#49635d;font-size:.88rem;font-weight:450;margin-top:4px}
+#matches button>b{font-size:.86rem;white-space:nowrap}
+#bidPage #matches p{padding:13px}
+#bidPage #matches button:hover,#bidPage button:hover,#bidPage .bidHistory:hover{background:#eff5e9}
+.termActions{margin-top:14px}
+#bidPage #clear{background:transparent;text-decoration:underline;text-underline-offset:3px;border:0;padding-left:0}
+#bidPage #copy,#bidPage #markSent,#bidPage .bidReview,#bidPage #openSite{background:#074632;color:white;border-color:#074632}
+#bidPage #copy:hover,#bidPage #markSent:hover,#bidPage .bidReview:hover,#bidPage #openSite:hover{background:#0a5b4b}
+#bidPage #openSite{width:100%;min-height:48px;margin-top:10px;background:#d0fa49;color:#0a392d;border-color:transparent}
+#bidPage #openSite:hover{background:#b7eb19}
+#review{scroll-margin-top:15px;position:sticky;top:12px}
+#review:focus{outline:0}
+#recipient{font-size:1.16rem;font-weight:750;letter-spacing:-.02em;line-height:1.3}
+#bidPage .summaryText{margin-top:6px;color:#344f46}
+.buttons{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.buttons button{flex:auto}
+#trackRow{margin-top:12px;padding:9px 12px;background:#edf6e2}
+#trackState{font-weight:700;font-size:.94rem}
+#bidPage #reportOutcome{display:inline-block;margin-top:8px}
+#draft{line-height:1.55;font-size:.97rem;color:#243f39;white-space:pre-wrap;overflow-wrap:anywhere;max-height:clamp(200px,35vh,460px);overflow:auto;padding:15px;background:#f6f8f5;margin-top:6px}
+.resources{display:grid;gap:0 20px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:25px}
+#bidPage .resources details p{margin:8px 0}
+#bidPage .resources details>a{display:block;padding:8px 0}
+@media(max-width:940px){
+ .bidGrid{grid-template-columns:minmax(0,1fr)}
+ #review{position:static}
+ #terms{margin-bottom:0}
+}
+@media(max-width:550px){
+ .bidHeading{padding:20px 0 14px;gap:8px}
+ #bidPage h1{font-size:clamp(1.6rem,6.5vw,2.1rem)}
+ #bidPage .bidHistory{padding:8px;font-size:.9rem}
+ .bidFields{gap:12px}
+ .requestBox{padding:16px}
+ #bidPage .bidFields :is(select,input,textarea){padding-left:8px}
+ #bidPage .bidFields select{background-position:right 7px center;padding-right:26px}
+ .resources{grid-template-columns:minmax(0,1fr)}
+ #bidPage h2{margin-bottom:15px}
+ .buttons button{padding:8px!important;font-size:.87rem!important}
+ #bidPage #copy{flex-basis:100%}
+ #terms .bidFields label:has(input[type=date]),#timeBox{grid-column:1/-1}
+ #draft{max-height:none;padding:12px}
+}
+@media(max-width:395px){
+ #bidPage .bidFields{grid-template-columns:minmax(0,1fr)}
+ #bidPage #terms .bidFields label{grid-column:1/-1}
+ #bidPage .bidHistory svg{display:none}
+}
+@media print{
+ body.request .brand,body.request .atlasNav,body.request #bidPage :is(.bidHeading,.resources,.rights),.bidGrid>div,#review>*:not(#message),#review summary{display:none!important}
+ #review,#message,#draft,.bidGrid{position:static!important;display:block!important;border:none!important;overflow:visible!important;padding:0!important;margin:0!important;max-height:none!important;background:white!important}
+}
+#bidPage #simulateSend{display:flex;align-items:center;justify-content:center;width:100%;margin-top:10px;padding:12px;background:#d0fa49;color:#073f30;font-size:16px;border-color:transparent}
+#bidPage #simulateSend:hover{background:#c0ef27}
+#bidPage .isDemo #openSite{margin-top:0;background:transparent;color:#154735;text-decoration:underline;font-size:14px;min-height:42px}
+#bidPage .isDemo #openSite:hover{background:#f1f6eb}
+#bidPage .isDemo #reportOutcome{display:block;background:#074632;color:white;text-align:center;text-decoration:none;padding:12px}

@@ -1,0 +1,84 @@
+body main h1,body main.featureN h1,body main.records h1,body #bidPage h1{font-size:clamp(30px,3.25vw,49px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance;margin:0 0 12px}
+body main h2{line-height:1.18;letter-spacing:-.028em}
+body main>p:not(.jump), body main>article p, body main details p{line-height:1.58;max-width:79ch;margin:.55em 0 .9em}
+body main>p:not(.jump){margin-top:0}
+body main p+p{margin-top:.7em}
+body main summary{line-height:1.32}
+body main .rights{display:flex;align-items:baseline;gap:14px 24px;flex-wrap:wrap;font-size:14px}
+body main .rights>div{margin-right:auto}
+body main .rights span{display:block}
+body main .rights details,body main .rights summary{background:none;color:#074632;margin:0;padding:0;border:none;font-size:14px;font-weight:500;text-transform:none;letter-spacing:0}
+body main .rights summary,.methodLink{text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body main .rights details[open]{width:100%;order:4}
+body main .rights details p{margin-top:12px;color:#435e55;font-weight:400}
+body .atlasNav svg{display:block;flex-shrink:0;width:18px;height:18px;max-width:18px;min-height:0;margin:0;background:none}
+body .atlasNav .navGroup:last-of-type .navPanel{right:0;left:auto}
+body .mapHeading{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:16px}
+body .mapHeading h1,body .mapHeading .jump{margin:0;align-items:center}
+body .mapHeading .tryInd{text-decoration:none;font-weight:650}
+body.indView .mapHeading .tryInd{display:none}
+body #filters{margin:0 0 14px}
+body #filters #q{flex-grow:1.6}
+body #filters #moreFilters{display:none}
+body #detail #card #company{margin-top:3px}
+body #detail #card #label{font-size:14px}
+body #detail #card #links:not(:empty){margin-top:10px}
+body #detail #card #links a{font-weight:600;display:inline-block}
+body #detail #card #evidence{margin:0;padding:12px 0;border:solid #dbe4df;border-width:1px 0}
+body #detail #card #claim,body #detail #card #evidence summary{font-size:14px;line-height:1.4;font-weight:600;color:#174e3d;cursor:pointer}
+body #detail #card #claim{margin-top:12px;text-underline-offset:3px}
+body #detail #card #evidence p{font-size:15px;line-height:1.55;margin:12px 0}
+body #moreLinks{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:14px}
+body #card .toplinks{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+body #card .toplinks a{padding:11px 14px;min-height:43px}
+body #card .toplinks a+a{background:#eaf0eb;color:#074632;border:1px solid #bccfc7}
+body #card .toplinks a:hover{background:#133e32;color:white}
+body main #methods h3{font-size:21px;margin:26px 0 6px}
+body main #methods details{font-size:16px}
+body main #methods dl{display:grid;grid-template-columns:minmax(180px,235px) 1fr;gap:12px;max-width:960px}
+body main #methods dt{font-weight:650}
+body main #methods dd{margin:0}
+@media(min-width:801px) and (max-width:1080px){
+ body .atlasNav{font-size:14px;padding:0 3%}body .atlasNav #atlasLinks{gap:2.15vw}body .atlasNav .navGroup button{gap:6px}
+}
+@media(max-width:800px){
+ body .atlasNav .navGroup strong{display:flex;gap:7px;align-items:center}
+ body .atlasNav #atlasLinks>a:last-child{margin:0;align-self:start;padding:11px 0;font-size:14px;border-top:1px solid #568270;color:#d0fa49}
+ body .atlasNav #atlasLinks .navPanel a{line-height:1.3}
+ body main .rights{flex-direction:column}
+ body main .rights details[open]{order:initial}
+ body main #methods dl{display:block}body main #methods dd{margin:4px 0 14px}
+ body .mapHeading{margin-bottom:12px}body .mapHeading h1{font-size:clamp(26px,6.8vw,36px)}
+ body .mapHeading .jump{font-size:13px;gap:6px 14px}
+ body .mapHeading .tryInd{padding:6px}
+ body #filters:not([hidden]){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:7px}
+ body #filters #q{grid-column:span 2}
+ body #filters :is(input,select,button){width:100%;min-width:0;min-height:44px;margin:0;font-size:15px}
+ body #filters #moreFilters{display:block;background:#e5eee9;color:#074632;font-size:14px;padding:8px}
+ body #filters:not(.more) #moreFilters~*{display:none}
+}
+@media print{body .rights details:not([open]),body .methodLink,body #moreFilters{display:none!important}}
+@media screen{
+body main:not(.records):not(#bidPage){padding-top:clamp(18px,2.05vw,30px)}
+body #pairCost:not(:empty){background:#edf3ec;padding:15px;margin:9px 0 4px;font-size:14px}
+body #pairCost p{margin:7px 0;font-size:14px}
+body #pairCost small{display:block;margin-top:10px;font-size:12px;line-height:1.5;font-weight:500;letter-spacing:0;text-transform:none}
+body #pairCost b{display:block;margin-top:8px;border-top:1px solid #b5ccc3;padding-top:8px;color:#074632}
+}
+@media (max-width:500px){
+body .brand .brandname{font-size:clamp(13px,3.96vw,18px);line-height:1.2;display:block;min-height:unset}
+body .brand .brandname sup{display:inline-block;padding:2px 4px;vertical-align:top;font-size:8px;margin:0}
+body #filters :is(input,select), body main input,body main select,body main textarea{font-size:16px}
+body #siteMap nav span+span{font-size:12px;font-weight:500}
+body #siteMap nav{gap:5px}
+}
+@media print{
+#pairCost p,#pairCost small{display:block;margin:5px 0}
+body #report #asOf{color:#13392d;font-weight:600;font-size:10pt}
+body #report .reportBox{break-inside:avoid;padding:12px;margin-top:10px}
+body #report .notes p{margin:6px 0;line-height:1.38;font-size:10pt}
+body #report .reportBox .bar{margin-top:10px}
+body #report h2{font-size:16pt;margin:8px 0}
+body #report .reportBox :is(td,th){padding:6px}
+}
+@media print{.brand a.brandname{min-width:0;width:auto;white-space:nowrap;max-width:none;font-size:16px;flex:1}body .brand{padding:0;gap:12px}body .brand .brandname sup{align-self:center;margin-top:0}body #asOf{white-space:normal;text-wrap:pretty}}

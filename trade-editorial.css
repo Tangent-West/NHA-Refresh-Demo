@@ -1,0 +1,250 @@
+/* NHA trade tools: the shared editorial system around the original working maps.
+   Map geometry, legends, source/status colors, result states and print behavior
+   remain owned by the original tool styles. No SVG/data selectors are reset. */
+body.nha-map-page {
+  background:var(--nha-ivory);
+  color:var(--nha-forest);
+  font-family:var(--nha-font-sans);
+}
+
+/* Keep the site masthead persistent; make the two tool-level bands quieter. */
+@media screen {
+  body.nha-map-page .nha-review-notice {
+    padding:6px var(--nha-edge);
+    gap:2px 16px;
+    font-size:11px;
+    line-height:1.5;
+  }
+  body.nha-map-page .nha-review-notice > span { margin-right:0; }
+  body.nha-map-page .nha-review-notice > small { width:auto; margin-left:auto; }
+  body.nha-map-page .nha-shell.nha-shell-map-context {
+    padding:8px var(--nha-edge);
+    gap:6px 22px;
+    min-height:54px;
+    border-bottom:1px solid #6c624a;
+  }
+  body.nha-map-page .nha-shell .nha-shell-map-title {
+    font:500 19px/1.3 var(--nha-font-sans);
+    letter-spacing:-.025em;
+  }
+  body.nha-map-page .nha-shell .nha-shell-back { min-height:34px; font-size:12px; }
+  body.nha-map-page .nha-shell .nha-shell-print { min-height:34px; padding:6px 12px; font-size:12px; }
+  body.nha-map-page .nha-shell .nha-shell-beta { padding:3px 5px; font-size:9px; }
+
+  body.nha-map-page .atlasNav {
+    max-width:none;
+    margin:0;
+    padding:0 var(--nha-edge);
+    background:var(--nha-ivory);
+    color:var(--nha-forest);
+    border-bottom:1px solid var(--nha-rule);
+    font:550 14px/1.35 var(--nha-font-sans);
+  }
+  body.nha-map-page .atlasNav #atlasLinks { gap:clamp(18px,3vw,44px); }
+  body.nha-map-page .atlasNav :is(button,a) { min-height:48px; }
+  body.nha-map-page .atlasNav #atlasLinks :is(.here>button,a[aria-current]) {
+    color:var(--nha-forest);
+    border-bottom-color:var(--nha-forest);
+  }
+  body.nha-map-page .atlasNav :is(button,a):hover { color:var(--nha-forest); }
+  body.nha-map-page .atlasNav #atlasLinks > a:hover,
+  body.nha-map-page .atlasNav .navGroup > button:hover { border-bottom-color:var(--nha-harvest-gold); }
+  body.nha-map-page .atlasNav [aria-expanded=true] ~ .navPanel {
+    background:var(--nha-ivory);
+    border:1px solid var(--nha-rule);
+    border-top:3px solid var(--nha-forest);
+    box-shadow:none;
+  }
+  body.nha-map-page .atlasNav .navPanel :is(a:hover,a[aria-current]) {
+    color:var(--nha-forest);
+    background:var(--nha-pale);
+  }
+  body.nha-map-page .atlasNav :focus-visible { outline:2px solid var(--nha-policy-blue); outline-offset:-3px; }
+
+  body.nha-map-page main:is(#map-main,#bidPage,#my-bids,#report) {
+    max-width:1650px;
+    width:100%;
+    margin:0 auto;
+    padding:32px var(--nha-edge) 64px;
+    font:400 16px/1.55 var(--nha-font-sans);
+  }
+  body.nha-map-page main:is(#map-main,#bidPage,#my-bids,#report) h1 {
+    font:400 clamp(42px,4.2vw,60px)/1.08 var(--nha-font-serif);
+    letter-spacing:-.038em;
+    color:var(--nha-forest);
+    margin:0 0 16px;
+    text-wrap:balance;
+  }
+  body.nha-map-page main:is(#map-main,#bidPage,#my-bids,#report) h2 {
+    font:400 clamp(25px,2.2vw,32px)/1.18 var(--nha-font-serif);
+    letter-spacing:-.025em;
+    margin:0 0 14px;
+  }
+  body.nha-map-page main:is(#map-main,#bidPage,#my-bids,#report) h3 {
+    font:650 17px/1.35 var(--nha-font-sans);
+    letter-spacing:-.015em;
+  }
+  body.nha-map-page main > p:not(.jump) { max-width:79ch; color:var(--nha-muted); font-size:16px; line-height:1.65; }
+  body.nha-map-page main .mapHeading { margin:0 0 20px; gap:12px 28px; align-items:baseline; }
+  body.nha-map-page main .mapHeading h1 { margin:0; }
+  body.nha-map-page main .bidHeading { padding:0 0 22px; align-items:baseline; }
+  body.nha-map-page main .bidHeading h1,
+  body.nha-map-page main .recordHead h1 { margin-bottom:0; }
+  body.nha-map-page main .recordHead { gap:16px 24px; margin-bottom:20px; }
+  body.nha-map-page main .jump { font-size:13px; font-weight:550; gap:8px 20px; }
+  body.nha-map-page main > .jump { margin:0 0 18px; }
+
+  /* Main tool surfaces keep their original grid and map dimensions. */
+  body.nha-map-page main :is(article,section,aside,.requestBox,.entry,.reportBox) {
+    border-radius:0;
+    box-shadow:none;
+    border-color:var(--nha-rule);
+  }
+  body.nha-map-page main > :is(article,section):not(.tradecode) {
+    background:transparent;
+    border-width:1px 0 0;
+    padding:26px 0;
+    margin:28px 0 0;
+  }
+  body.nha-map-page main .grid { gap:24px; margin:22px 0 30px; }
+  body.nha-map-page main .grid > aside {
+    border:0;
+    border-top:2px solid var(--nha-forest);
+    padding:22px 0 0;
+    background:transparent;
+  }
+  body.nha-map-page main .grid > section { border:1px solid var(--nha-rule); top:calc(var(--nha-header-height) + 20px); }
+  body.nha-map-page main .grid > article { padding:24px; }
+  body.nha-map-page main :is(.splitN,.cardsN) { gap:22px; }
+  body.nha-map-page main .splitN > article,
+  body.nha-map-page main .cardsN > article {
+    padding:24px;
+    border-width:1px 0 0;
+    background:transparent;
+  }
+  body.nha-map-page main .splitN > article.darkN,
+  body.nha-map-page main .storyPane > article.darkN {
+    padding:26px;
+    background:var(--nha-charcoal);
+    color:var(--nha-ivory);
+    border:0;
+  }
+  body.nha-map-page main .splitN > article.darkN :is(h2,p),
+  body.nha-map-page main .storyPane > article.darkN :is(h2,p) { color:inherit; }
+  body.nha-map-page main .tradecode { background:var(--nha-charcoal); padding:26px; border:0; }
+  body.nha-map-page main .tradecode h2 { color:var(--nha-ivory); }
+  body.nha-map-page main .requestBox { padding:26px; }
+  body.nha-map-page main .requestBox h2 { font-size:28px; }
+  body.nha-map-page main #review,
+  body.nha-map-page main #editor > aside,
+  body.nha-map-page main .grid > aside { top:calc(var(--nha-header-height) + 20px); }
+  body.nha-map-page main .foot { padding:18px 20px; border-top-color:var(--nha-rule); }
+  body.nha-map-page main .foot h2 { font-size:25px; margin-bottom:6px; }
+  body.nha-map-page main #detail #card #company { font-size:31px; line-height:1.12; margin:0 0 12px; }
+  body.nha-map-page main #detail #card #evidence { margin-top:12px; border-color:var(--nha-rule); }
+  body.nha-map-page main #detail #card #evidence summary { font-size:14px; }
+  body.nha-map-page main #plan { margin-top:10px; border-top-color:var(--nha-rule); }
+
+  /* NHA interface type and thin rules, without replacing state/legend colors. */
+  body.nha-map-page main :is(button,input,select,textarea,label,summary) { font-family:var(--nha-font-sans); }
+  body.nha-map-page main :is(button,input,select,textarea) { border-radius:0; box-shadow:none; }
+  body.nha-map-page main :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea) {
+    font-size:16px;
+    line-height:1.45;
+    border-color:#9fb3a7;
+  }
+  body.nha-map-page main :is(button,select) { min-height:44px; }
+  body.nha-map-page main :is(label,legend) { font-size:13px; line-height:1.4; font-weight:600; }
+  body.nha-map-page main :is(#filters,.filterN,.chooser) {
+    padding:18px 0;
+    margin:20px 0;
+    gap:12px;
+    border:solid var(--nha-rule);
+    border-width:1px 0;
+    background:transparent;
+  }
+  body.nha-map-page main #filters { margin:18px 0 20px; }
+  body.nha-map-page main #filters :is(input,select) { padding:11px 12px; font-size:15px; }
+  body.nha-map-page main #seedFilters { margin-bottom:8px; }
+  body.nha-map-page main #seedFilters :is(input,select) { font-size:16px; }
+  body.nha-map-page main summary { font-weight:600; text-underline-offset:4px; }
+  body.nha-map-page main > details { border-color:var(--nha-rule); }
+  body.nha-map-page main a:where(:not(.pill,.indLogo,.action,.bidReview,.bidHistory,#openSite,#simulateSend)) {
+    color:var(--nha-forest);
+    text-decoration-thickness:1px;
+    text-underline-offset:4px;
+  }
+  body.nha-map-page main :is(.darkN,.tradecode,.call) a { color:var(--nha-harvest-gold); }
+  body.nha-map-page main .toplinks a { background:var(--nha-forest); color:var(--nha-ivory); }
+  body.nha-map-page main .toplinks a + a { background:var(--nha-pale); color:var(--nha-forest); border:1px solid var(--nha-rule); }
+  body.nha-map-page main :is(a,button,input,select,textarea,summary):focus-visible {
+    outline:2px solid var(--nha-policy-blue);
+    outline-offset:3px;
+  }
+  body.nha-map-page main :is(.darkN,.tradecode,.call) a:focus-visible { outline-color:var(--nha-harvest-gold); }
+  body.nha-map-page main table { font:400 14px/1.5 var(--nha-font-sans); }
+  body.nha-map-page main th { font:600 12px/1.45 var(--nha-font-sans); letter-spacing:.035em; }
+  body.nha-map-page main :is(td,th) { border-bottom-color:#d4ded5; padding:13px 12px; }
+  body.nha-map-page main td button { min-height:36px; }
+  body.nha-map-page main #cards .seed-result > summary { padding:18px 0; }
+  body.nha-map-page main #cards .seed-result { background:transparent; border-color:var(--nha-rule); }
+  body.nha-map-page main #cards .seed-result-details { padding:18px 0; }
+  body.nha-map-page main #cards .seed-result[open] > summary { padding-left:16px; padding-right:16px; }
+  body.nha-map-page main .seedTotals { margin:24px 0 12px; }
+  body.nha-map-page main .seedTotals h2 { margin:0; }
+  body.nha-map-page .nha-map-rights { padding:0 var(--nha-edge) 30px; }
+  body.nha-map-page .nha-map-rights .rights { border-color:var(--nha-rule); padding-top:22px; }
+}
+
+@media screen and (max-width:1080px) {
+  body.nha-map-page .nha-review-notice > small { width:100%; margin-left:0; }
+  body.nha-map-page main .grid { gap:20px; }
+}
+@media screen and (max-width:800px) {
+  body.nha-map-page .atlasNav #navToggle { color:var(--nha-forest); padding:0; min-height:48px; background:transparent; }
+  body.nha-map-page .atlasNav #navToggle > span { color:var(--nha-forest); font-size:14px; }
+  body.nha-map-page .atlasNav #navToggle b,
+  body.nha-map-page .atlasNav .navGroup strong { color:var(--nha-forest); }
+  body.nha-map-page .atlasNav #atlasLinks.open { gap:12px 24px; }
+  body.nha-map-page .atlasNav .navGroup strong,
+  body.nha-map-page .atlasNav #atlasLinks > a { border-top-color:var(--nha-rule); }
+  body.nha-map-page .atlasNav #atlasLinks .navPanel a { padding:8px 0; min-height:44px; }
+  body.nha-map-page .atlasNav #atlasLinks > a:last-child { color:var(--nha-forest); border-top-color:var(--nha-rule); }
+  body.nha-map-page .atlasNav .navPanel :is(a:hover,a[aria-current]) { background:transparent; }
+  body.nha-map-page main:is(#map-main,#bidPage,#my-bids,#report) { padding-top:25px; padding-bottom:42px; }
+  body.nha-map-page main:is(#map-main,#bidPage,#my-bids,#report) h1 { font-size:clamp(36px,6.5vw,46px); letter-spacing:-.035em; }
+  body.nha-map-page main:is(#map-main,#bidPage,#my-bids,#report) h2 { font-size:27px; }
+  body.nha-map-page main .grid { gap:22px; margin:18px 0 26px; }
+  body.nha-map-page main .grid > aside { padding-top:20px; }
+  body.nha-map-page main .requestBox,
+  body.nha-map-page main .grid > article,
+  body.nha-map-page main .splitN > article,
+  body.nha-map-page main .storyPane > article.darkN { padding:20px; }
+  body.nha-map-page main :is(#filters,.filterN,.chooser) { gap:10px; padding:14px 0; }
+  body.nha-map-page main #filters :is(input,select) { font-size:16px; }
+  body.nha-map-page main .mapHeading { margin-bottom:16px; }
+  body.nha-map-page main .mapHeading .jump { gap:8px 14px; font-size:13px; }
+  body.nha-map-page main .bidHeading { gap:14px; }
+  body.nha-map-page main #review,
+  body.nha-map-page main #editor > aside { top:auto; }
+  body.nha-map-page main #cards .seed-result > summary { padding:17px 0; }
+  body.nha-map-page main #cards .seed-result[open] > summary { padding-left:12px; padding-right:12px; }
+}
+@media screen and (max-width:650px) {
+  body.nha-map-page .nha-shell.nha-shell-map-context { padding-top:10px; padding-bottom:10px; gap:3px 12px; }
+  body.nha-map-page .nha-shell .nha-shell-back { width:100%; min-height:26px; font-size:12px; }
+  body.nha-map-page .nha-shell .nha-shell-map-title { font-size:17px; gap:7px; }
+  body.nha-map-page .nha-shell .nha-shell-print { min-height:32px; padding:5px 9px; }
+  body.nha-map-page main .requestBox { padding:18px; }
+  body.nha-map-page main .foot { padding:15px; }
+  body.nha-map-page main > :is(article,section):not(.tradecode) { padding-top:22px; }
+  body.nha-map-page main #detail #card #company { font-size:30px; }
+  body.nha-map-page main :is(td,th) { padding:11px 10px; }
+}
+
+/* Retain native report/request print layouts and all tool print exclusions. */
+@media print {
+  body.nha-map-page main h1,
+  body.nha-map-page main h2 { font-family:var(--nha-font-serif); font-weight:400; letter-spacing:-.02em; }
+  body.nha-map-page main { font-family:var(--nha-font-sans); }
+}

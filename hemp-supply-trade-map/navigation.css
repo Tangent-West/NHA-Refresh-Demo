@@ -1,0 +1,86 @@
+.atlasNav{position:relative;z-index:40;background:#074632;font:600 1rem/1.3 Inter,Arial,sans-serif;color:white;padding:0 5%}
+.atlasNav #atlasLinks{display:flex;gap:clamp(16px,2.7vw,42px);align-items:stretch}
+.atlasNav .navGroup{position:relative}
+.atlasNav button,.atlasNav a,.atlasNav #navToggle{display:flex;align-items:center;justify-content:flex-start;gap:10px;color:inherit;font:inherit;box-sizing:border-box;text-decoration:none;background:transparent;border:none;border-radius:0;box-shadow:none;cursor:pointer;margin:0;padding:0;min-height:54px;width:auto}
+.atlasNav #atlasLinks>a,.atlasNav .navGroup>button{border-bottom:3px solid transparent;padding-top:3px}
+.atlasNav .navGroup>button:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-4px 3px 0 0}
+.atlasNav .navGroup>button[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
+.atlasNav #atlasLinks .here>button,.atlasNav #atlasLinks>a[aria-current]{color:#d0fa49;border-color:#d0fa49}
+.atlasNav .navPanel,.atlasNav #navToggle,.atlasNav strong{display:none}
+.atlasNav [aria-expanded=true]~.navPanel{display:block;position:absolute;top:100%;left:-18px;min-width:235px;padding:8px;background:white;color:#073f30;box-shadow:0 12px 28px #092b2529;border:1px solid #dae4df}
+.atlasNav .navPanel a{min-height:46px;padding:0 14px}
+.atlasNav .navPanel a:hover,.atlasNav .navPanel a[aria-current]{background:#eff7df;color:#073f30}
+.atlasNav :is(button,a):hover{color:#d0fa49}
+.atlasNav :focus-visible{outline:3px solid #f3ac43;outline-offset:-3px}
+.atlasNav #atlasLinks>a:last-child{margin-left:auto}
+body p.jump{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+body p.jump a{color:#074632;text-underline-offset:3px}
+body .brandname{white-space:normal}
+body :is(main,section,article,aside,form,fieldset,.grid>*,.splitN>*,.filterN>*,.cardsN>*){min-width:0}
+body main :is(select,input:not([type=checkbox],[type=radio]),textarea){max-width:100%;min-width:0}
+body main{overflow-wrap:anywhere}
+body #map{max-width:100%}
+body main .grid #map{height:auto;max-height:560px}
+@media(max-width:800px){
+body .brand{min-height:66px;display:flex;padding:8px 4%;gap:12px}
+body .brand img{width:clamp(68px,21vw,106px)}body .brand .brandname{font-size:clamp(15px,4.3vw,21px);letter-spacing:-.035em;gap:5px}body .brand sup{margin-top:1px;font-size:9px}
+body .brand .join,body .brand button{display:none}
+.atlasNav{padding:0 4%}
+.atlasNav #navToggle{display:flex;justify-content:space-between;width:100%;padding:0;color:white;min-height:49px}
+.atlasNav #navToggle b{font-size:15px;display:flex;gap:9px;align-items:center;color:#d0fa49}
+.atlasNav #navToggle b:after{content:'';width:18px;height:2px;background:currentColor;box-shadow:0 6px currentColor,0 -6px currentColor}
+.atlasNav #navToggle[aria-expanded=true] b:after{height:16px;box-shadow:none;background:linear-gradient(45deg,transparent 44%,currentColor 45% 54%,transparent 55%),linear-gradient(-45deg,transparent 44%,currentColor 45% 54%,transparent 55%)}
+.atlasNav #atlasLinks,.atlasNav .navGroup>button{display:none}
+.atlasNav #atlasLinks.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:12px 0 16px}
+.atlasNav .navGroup strong{display:block;font-size:14px;letter-spacing:.04em;color:#d0fa49;padding:12px 0 4px;border-top:1px solid #568270}
+.atlasNav .navGroup .navPanel{display:block}
+.atlasNav #atlasLinks a{margin:0;font-size:15px;min-height:44px;padding:5px 0;overflow-wrap:anywhere}
+.atlasNav .navPanel a[aria-current],.atlasNav .navPanel a:hover{color:#d0fa49;background:none;text-decoration:underline;text-underline-offset:4px}
+.atlasNav #atlasLinks>a{border-top:1px solid #568270}
+body main h1{font-size:clamp(31px,7.6vw,42px);margin:22px 0 14px}
+body main :is(select,input:not([type=checkbox],[type=radio]),textarea){font-size:16px}
+body main :is(button,select){min-height:44px}
+body main svg{max-width:100%}
+}
+@media print{.atlasNav{display:none}}
+#seedOverview[hidden]{display:none}
+.seedActions,.seedTotals{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
+.seedActions label{display:flex;align-items:center;gap:8px;margin-right:auto;min-height:44px}
+.seedActions #sellers{width:20px;height:20px;accent-color:#074632}
+.seedActions #matches{min-height:44px;padding:11px 15px;background:#074632;color:#fff;text-decoration:none;font-size:15px}
+.seedActions #reset,.seedTotals #editFilters{font-size:15px;color:#074632;text-decoration:underline;text-underline-offset:3px;background:transparent;padding:8px}
+.seedTotals{justify-content:space-between}
+.seedTotals h2{scroll-margin-top:18px}
+#seedFilters{grid-template-columns:1fr .8fr 1.1fr 1.5fr;gap:10px;margin-bottom:8px}
+#seedFilters label{min-width:0}
+#seedFilters input,#seedFilters select{height:48px;font-size:16px}
+#cards article h2{font-size:1.35rem}
+#cards article a{display:inline-flex;align-items:center;min-height:44px}
+#seedOverview #seedmap{height:auto;display:block}
+#seedOverview #legendN{font-size:14px}
+#seedOverview #story a{color:#d0fa49}
+body .brand .brandname{flex-wrap:nowrap}
+@media(max-width:930px){
+#seedFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+#seedFilters #findSeed{grid-column:span 2;grid-row:1}
+#seedFilters label:nth-child(3){grid-column:span 2}
+.seedActions{gap:4px 12px}
+.seedActions #matches{margin-left:auto}
+.seedActions label{width:100%}
+.seedTotals h2{font-size:20px}
+#seedOverview #story{display:none}
+#seedOverview{margin:12px 0}
+#seedOverview article{padding:12px}
+#seedOverview #seedmap{max-height:210px}
+#seedOverview #legendN{margin:6px 0 0}
+}
+.storyPane{display:flex;flex-direction:column;min-width:0}
+.storyPane article{flex:1}
+#storyToggle{display:none}
+@media(max-width:930px){
+#seedOverview{grid-template-columns:minmax(0,1fr)}
+#storyToggle{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:12px;font-size:15px;width:100%}
+#storyToggle:after{content:'+';font-size:20px}
+#storyToggle[aria-expanded=true]:after{content:'−'}
+#seedOverview #storyToggle[aria-expanded=true]+#story{display:block}
+}

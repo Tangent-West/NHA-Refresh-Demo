@@ -1,0 +1,23 @@
+Social brand icons — source and license
+
+Font Awesome Free 7.3.1 by Fonticons, Inc. (https://fontawesome.com).
+Icons are licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Original attribution comments, viewBoxes and path data are retained in social-icons.svg.
+The SVG containers were changed to symbol elements for a local SVG sprite.
+Brand trademarks belong to their respective owners. Their use here identifies the linked services; no endorsement is implied.
+
+Official source files and Git blob identifiers:
+linkedin: https://github.com/FortAwesome/Font-Awesome/blob/7.x/svgs/brands/linkedin-in.svg
+Git blob: 7b706c06da3f963a0a8f4e0a998df15b6b4bc03d
+
+instagram: https://github.com/FortAwesome/Font-Awesome/blob/7.x/svgs/brands/instagram.svg
+Git blob: b393ea56fb67ba59dd95188b04ce76d8367e4dd7
+
+facebook: https://github.com/FortAwesome/Font-Awesome/blob/7.x/svgs/brands/facebook-f.svg
+Git blob: c4100834fbbc38ea3cdff3d316ff5c36b0b6adf3
+
+x: https://github.com/FortAwesome/Font-Awesome/blob/7.x/svgs/brands/x-twitter.svg
+Git blob: e3b36e7e375274095a33d0cb0f9eba9edecb163f
+
+youtube: https://github.com/FortAwesome/Font-Awesome/blob/7.x/svgs/brands/youtube.svg
+Git blob: b372f7884c65460ca83b170219b9ca7030d254c1

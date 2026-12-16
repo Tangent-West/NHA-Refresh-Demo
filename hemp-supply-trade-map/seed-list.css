@@ -1,0 +1,30 @@
+/* Seed directory results only. Existing map typography and filter layout remain intact. */
+#cards.cardsN { display:block; margin:16px 0 24px; border-top:1px solid #c4d4c9; }
+#cards .seed-result { margin:0; border:0; border-bottom:1px solid #c4d4c9; background:#fff; }
+#cards .seed-result > summary { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,1fr) auto; align-items:center; gap:12px 20px; padding:17px 18px; cursor:pointer; list-style:none; min-height:72px; }
+#cards .seed-result > summary::-webkit-details-marker { display:none; }
+#cards .seed-result > summary::marker { content:''; }
+#cards .seed-result > summary:hover { background:#eff4ed; }
+#cards .seed-result > summary:focus-visible { outline:3px solid #e09227; outline-offset:-3px; }
+#cards .seed-result-name { font-size:17px; font-weight:700; line-height:1.35; color:#074632; overflow-wrap:anywhere; }
+#cards .seed-result-location { font-size:13px; line-height:1.5; color:#476053; overflow-wrap:anywhere; }
+#cards .seed-result-type { font-size:13px; font-weight:650; line-height:1.5; }
+#cards .seed-result-type small { display:block; margin-top:3px; font-size:12px; font-weight:400; letter-spacing:0; text-transform:none; color:#586a60; }
+#cards .seed-result-toggle { display:flex; align-items:center; justify-content:flex-end; gap:12px; font-size:13px; font-weight:650; white-space:nowrap; color:#074632; }
+#cards .seed-result-toggle > span::before { content:'+'; font-size:20px; line-height:1; }
+#cards .seed-result[open] .seed-result-toggle > span::before { content:'−'; }
+#cards .seed-result[open] > summary { background:#edf3e9; }
+#cards .seed-result-details { border-top:1px solid #e2e9e1; padding:16px 18px 18px; }
+#cards .seed-result-details p { max-width:85ch; margin:0 0 10px; font-size:14px; line-height:1.6; }
+#cards .seed-result-varieties { font-weight:650; }
+#cards .seed-result-links { display:flex; flex-wrap:wrap; gap:0 24px; }
+#cards .seed-result-links a { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:14px; text-underline-offset:3px; }
+@media(max-width:700px) {
+  #cards .seed-result > summary { grid-template-columns:minmax(0,1fr) auto; gap:7px 12px; padding:16px; }
+  #cards .seed-result-name { grid-column:1; grid-row:1; }
+  #cards .seed-result-location { grid-column:1; grid-row:2; }
+  #cards .seed-result-type { grid-column:1; grid-row:3; }
+  #cards .seed-result-type small { display:inline; margin-left:8px; }
+  #cards .seed-result-toggle { grid-column:2; grid-row:1/4; }
+  #cards .seed-result-details { padding:14px 16px 16px; }
+}

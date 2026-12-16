@@ -1,0 +1,90 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hemp Bids &amp; Processing Requests | NHA</title><meta name="description" content="Prepare a crop bid or contract request for a U.S. hemp processor, contact the facility directly and track your bid."><meta name="robots" content="noindex,nofollow"><meta name="author" content="National Hemp Association">
+<meta property="og:site_name" content="National Hemp Association"><meta property="og:type" content="website"><meta property="og:title" content="Hemp Bids &amp; Processing Requests | NHA"><meta property="og:description" content="Prepare a crop bid or contract request for a U.S. hemp processor, contact the facility directly and track your bid."><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><script src="../preview-config.js"></script><script src="../preview-runtime.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Hemp Bids & Processing Requests", "description": "Prepare a crop bid or contract request for a U.S. hemp processor, contact the facility directly and track your bid.", "creator": {"@type": "Organization", "name": "National Hemp Association", "alternateName": "NHA", "url": "https://nationalhempassociation.org/"}, "publisher": {"@type": "Organization", "name": "National Hemp Association", "alternateName": "NHA", "url": "https://nationalhempassociation.org/"}, "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "name": "NHA Hemp Supply & Trade Map"}}</script>
+<link href="nha.css" rel="stylesheet"><link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="bid.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="../design-tokens.css"><link rel="stylesheet" href="../shared-shell.css"><link rel="stylesheet" href="../editorial.css"><link rel="stylesheet" href="../trade-editorial.css"><script defer src="../site-config.js"></script><script defer src="../shared-shell.js"></script><header id="mast" class="nha-shell nha-shell-header"></header><div class="atlasNav" role="navigation" aria-label="Map tools"><button type="button" id="navToggle" aria-expanded="false" aria-controls="atlasLinks"><span>New request</span><b>Menu</b></button><div id="atlasLinks"><div class="navGroup"><button type="button" aria-expanded="false" aria-controls="toolList0">Processors</button><strong>Processors</strong><div id="toolList0" class="navPanel"><a href="./">U.S. processors</a><a href="services.html">Mobile &amp; biochar</a><a href="profile.html">Manage a listing</a></div></div><div class="navGroup"><button type="button" aria-expanded="false" aria-controls="toolList1">Growing</button><strong>Growing</strong><div id="toolList1" class="navPanel"><a href="seed.html">Seed suppliers</a><a href="genetics.html">Variety trials</a><a href="testing.html">Testing &amp; fees</a></div></div><div class="navGroup"><button type="button" aria-expanded="false" aria-controls="toolList2">Freight</button><strong>Freight</strong><div id="toolList2" class="navPanel"><a href="ports.html">Port routes</a><a href="rail.html">Truck &amp; rail</a></div></div><div class="navGroup"><button type="button" aria-expanded="false" aria-controls="toolList3">Trade</button><strong>Trade</strong><div id="toolList3" class="navPanel"><a href="trade.html">U.S. exports</a><a href="imports.html">U.S. imports</a></div></div><div class="navGroup here"><button type="button" aria-expanded="false" aria-controls="toolList4">Bids</button><strong>Bids</strong><div id="toolList4" class="navPanel"><a href="match.html" aria-current="page">New request</a><a href="my-bids.html">Your demo bids</a><a href="report.html?demo=1">Demo activity</a></div></div><a href="trade.html#faq">FAQs</a></div></div><script defer src="static-review.js"></script><script src="navigation.js"></script><main tabindex="-1" id="bidPage">
+<div class="bidHeading"><h1>Bids &amp; requests</h1><a class="bidHistory" href="my-bids.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h14v16H5V5h2M9 3h7v4H9zM9 12h7m-7 4h5"/></svg> My bids</a></div>
+<div class="bidGrid">
+<div>
+<section class="requestBox">
+<h2><span>1</span> <b id="firstStep">Choose a processor</b></h2>
+<div class="bidFields">
+<label class="bidWide">Request type<select id="role"><option value="farmer">Request a purchase bid for my crop</option><option value="processing">Request a processing contract</option><option value="processor">Invite growers to supply a crop</option><option value="check">Verify facility details</option><option value="freight">Request a freight quote</option></select></label>
+<label>Crop or shipment<select id="material"></select></label>
+<label>Crop year<input id="year" value="2027" maxlength="12"></label>
+<label class="bidWide"><span id="who">Processor</span><select id="site"></select></label>
+<div id="program" class="bidWide"></div>
+</div>
+<div id="search">
+<details id="findOptions" open>
+<summary><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 22C9 19 4 14.5 4 10a8 8 0 1 1 16 0c0 4.5-5 9-8 12Z"/></svg> <span id="summary">Find a match</span></summary>
+<div class="bidFields">
+<label>Farm ZIP (optional)<input id="zip" inputmode="numeric" maxlength="5" placeholder="Five digits"></label>
+<label>Within<select id="radius"><option value="0">Nationwide</option><option value="25">25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option><option value="150">150 miles</option><option value="250">250 miles</option><option value="500">500 miles</option></select></label>
+<label>Program<select id="offer"><option value="">Buyers &amp; general inquiries</option><option value="processing">Processing contracts</option><option value="s">Seed support</option><option value="g">Grower relationships</option><option value="t">Toll processing</option><option value="o">Own-farm sourcing</option><option value="all">All leads, including unverified</option></select></label>
+<label>Ownership<select id="owned"><option value="">All ownership types</option><option value="yes">Private, family or farmer</option></select></label>
+</div>
+<p id="zipnote" class="hint"></p>
+<div id="matches" role="group" aria-label="Matching processors"></div>
+</details>
+<p id="fitNotice" class="warning" role="status" hidden></p>
+</div>
+</section>
+<section class="requestBox" id="terms">
+<h2><span>2</span> Add your details</h2>
+<div class="bidFields">
+<label class="bidWide" id="buyerbox">Buyer or processor name<input id="buyer" placeholder="Business name"></label>
+<label class="bidWide"><span id="locationLabel">Growing area</span><input id="town" placeholder="County or town, state"></label>
+<label class="bidWide" id="gate">Destination port area<select id="port"></select></label>
+<label id="acrebox">Acres<input type="number" min="0" step="any" id="acres" placeholder="Proposed"></label>
+<label>Short tons<input type="number" min="0" step="any" id="tons" placeholder="Expected net weight"></label>
+<label id="timeBox">Timing<input id="window" placeholder="Month or season"></label>
+<label>Reply by<input type="date" id="due"></label>
+<label>Name or organization<input id="name" autocomplete="off"></label><label>Reply email or phone<input id="reply" autocomplete="off"></label>
+</div>
+<details id="more"><summary>Specifications &amp; terms</summary>
+<div class="bidFields">
+<label class="bidWide" id="varbox">Variety and plant type<input id="cultivar" maxlength="120" placeholder="Variety, monoecious or dioecious if known"></label>
+<label class="bidWide" id="seedbox">Seed arrangement<select id="seed"><option>Confirm seed source, variety, cost and who pays</option><option>Processor supplies planting seed</option><option>Grower purchases from an approved supplier</option><option>Grower has seed and needs variety approval</option><option>Not applicable</option></select></label>
+<label class="bidWide">Product specifications<textarea id="spec" placeholder="Grade, moisture, packing, testing and certifications"></textarea></label>
+<label class="bidWide">Pickup, delivery and storage<input id="delivery" placeholder="Who loads, transports and stores the lot?"></label>
+<label class="bidWide">Price or bid basis<input id="price" placeholder="USD per short ton, pickup or delivered"></label>
+<label class="bidWide">Other questions<textarea id="extra" placeholder="Minimum lot, payment timing or rejection terms"></textarea></label>
+</div></details>
+<div class="termActions"><button id="clear">Start over</button><a href="#review" class="bidReview">Review draft <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 9 15M22 2l-8 20-5-7-7-5 20-8Z"/></svg></a></div>
+</section>
+</div>
+<aside class="requestBox" id="review" tabindex="-1">
+<h2><span>3</span> Review demo request</h2>
+<div id="recipient" class="recipient" aria-live="polite"></div>
+<p id="how" class="summaryText"></p>
+<div class="buttons">
+<button id="copy"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M15 5V3H3v12h2"/></svg> Copy draft</button>
+<button id="save"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg> Download</button>
+<button onclick="print()"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg> Print</button>
+</div>
+<button id="simulateSend" type="button" hidden>Simulate sending a bid →</button><div class="primaryActions">
+<a id="openSite" target="_blank" rel="noopener noreferrer" hidden><span id="goLabel">Open processor site</span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M21 3 10 14M10 5H3v16h16v-7"/></svg></a>
+</div>
+<div id="notice" role="status"></div>
+<div id="bidRecord" hidden>
+<p class="trackingHint">This preview saves simulated facility, crop and bid status only in this browser. It has no NHA account or shared tracking. Nothing is transmitted; your draft and contact details are not stored in the demo tracker.</p>
+<div id="trackRow" hidden><div id="trackState" role="status"></div><button id="markSent" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg> Mark sent</button></div>
+<p id="eventHint" class="hint" hidden></p>
+<a id="reportOutcome" href="my-bids.html" hidden>Report the outcome in My bids</a>
+</div>
+<details id="message" open><summary>Your draft</summary><div id="draft"></div></details>
+</aside>
+</div>
+<div class="resources">
+<details><summary><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M9 12h6m-6 4h5"/></svg> Forms &amp; fees</summary>
+<a id="bidPDF" href="NHA-Grower-Bid.pdf" download>Grower bid form (PDF)</a>
+<a href="NHA-Processor-Request.pdf" download>Processor invitation (PDF)</a>
+<a href="testing.html">Grower fees and testing</a></details>
+<details><summary>How matching works</summary>
+<p>Distances use straight lines from <a href="zip-license.txt">ZIP reference points</a> to reported towns. Confirm the receiving address and road distance.</p>
+<p>Default matches exclude proposed, historical and unverified locations, related manufacturers, and listings limited to toll work or own-farm sourcing. Your processor menu also includes other facilities.</p>
+<p>Program filters reflect published information. Confirm what the processor buys, whether it offers seed, and whether it charges a processing fee. Each processing line may have different terms.</p></details>
+</div></main><div class="nha-map-rights"><div class="rights" role="note" aria-label="Map sources and permissions"><div><strong>© 2026 National Hemp Association</strong> <span>First edition · NHA Hemp Supply &amp; Trade Map</span></div><details><summary>About this map &amp; permissions</summary>
+<p>The National Hemp Association developed this original trade model to connect U.S. hemp growers, processors and buyers. It brings sourcing, processing capacity and freight planning together in one map.</p>
+<p>Listings and estimates are for planning. Verify availability, prices and applicable trade rules with the facility and relevant authorities. Inclusion does not imply endorsement.</p>
+<p>Share a link to the map or <a href="mailto:info@nationalhempassociation.org">contact NHA</a> about reproducing original NHA content and design. All rights reserved where applicable. Public facts, third-party rights, applicable licenses and lawful uses are unaffected.</p></details><a class="methodLink" href="./#methods">Sources &amp; methods</a></div></div><footer id="foot" class="nha-shell nha-shell-footer"></footer>
+<script src="directory.js"></script><script src="shipping.js"></script><script src="zip.js"></script><script src="common.js"></script><script src="tracker.js"></script><script src="match.js"></script>

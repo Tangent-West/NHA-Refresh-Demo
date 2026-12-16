@@ -1,0 +1,71 @@
+/* Funding hub styles remain inside this page module. */
+.funding-ui { color:#173f30; background:#fbfaf5; font-family:Inter,Arial,sans-serif; }
+.funding-ui *, .funding-ui *:before, .funding-ui *:after { box-sizing:border-box; }
+.funding-ui .funding-ui-wrap { width:min(100%,1440px); margin:0 auto; padding:0 5%; }
+.funding-ui .funding-ui-intro { background:#22282a; color:#fbfaf5; padding:54px 0 36px; }
+.funding-ui .funding-ui-eyebrow { display:block; margin:0 0 13px; font:650 11px/1.5 Inter,Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#627c68; }
+.funding-ui .funding-ui-intro .funding-ui-eyebrow { color:#f4bd53; }
+.funding-ui h1 { margin:0 0 18px; font-size:clamp(42px,5.2vw,80px); font-weight:650; letter-spacing:-.045em; line-height:1.08; color:inherit; }
+.funding-ui .funding-ui-intro p { max-width:760px; margin:0; color:#e3e7df; font-size:18px; line-height:1.65; }
+.funding-ui .funding-ui-snapshot { display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:28px; padding-top:19px; border-top:1px solid #596259; color:#b6c5b6; font-size:12px; }
+.funding-ui .funding-ui-workspace { padding:42px 0 50px; }
+.funding-ui .funding-ui-section-heading { display:flex; justify-content:space-between; gap:24px 60px; align-items:end; margin-bottom:23px; }
+.funding-ui h2 { color:#074632; font-size:clamp(28px,2.8vw,40px); font-weight:600; line-height:1.15; letter-spacing:-.035em; margin:0; }
+.funding-ui .funding-ui-section-heading p { max-width:430px; margin:0 0 3px; font-size:14px; line-height:1.65; color:#566a59; }
+.funding-ui .funding-ui-route-tabs { display:flex; flex-wrap:wrap; gap:10px; }
+.funding-ui .funding-ui-route-tabs button { display:flex; justify-content:space-between; align-items:center; gap:20px; border:1px solid #c5d0c0; background:transparent; color:#234c36; min-height:48px; padding:11px 15px; border-radius:0; font:600 14px/1.4 Inter,Arial,sans-serif; cursor:pointer; }
+.funding-ui .funding-ui-route-tabs button span { min-width:24px; text-align:center; color:#63745e; font-size:12px; }
+.funding-ui .funding-ui-route-tabs button[aria-pressed=true] { background:#074632; color:#fbfaf5; border-color:#074632; }
+.funding-ui .funding-ui-route-tabs button[aria-pressed=true] span { color:#d8e4d0; }
+.funding-ui .funding-ui-route-tabs button:hover { border-color:#074632; }
+.funding-ui .funding-ui-overlap { margin:12px 0 25px; font-size:12px; line-height:1.55; color:#627260; }
+.funding-ui .funding-ui-filters { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto; gap:16px; align-items:end; border:1px solid #d0d8ca; background:#f0f3eb; padding:22px; }
+.funding-ui .funding-ui-filters label { display:block; min-width:0; margin:0; font:600 12px/1.5 Inter,Arial,sans-serif; color:#314e38; }
+.funding-ui .funding-ui-filters :is(input,select) { display:block; width:100%; min-width:0; max-width:100%; min-height:48px; margin:8px 0 0; padding:11px 12px; border:1px solid #a9bca7; border-radius:0; background:#fbfaf5; color:#173f30; font:400 16px/1.45 Inter,Arial,sans-serif; }
+.funding-ui #funding-ui-reset { min-height:48px; border:0; padding:10px 5px; background:transparent; color:#31523c; font:600 13px/1.5 Inter,Arial,sans-serif; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.funding-ui .funding-ui-results-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding:25px 0 15px; border-bottom:1px solid #9daf98; }
+.funding-ui .funding-ui-results-heading p { margin:0; color:#173f30; font-size:14px; font-weight:650; overflow-wrap:anywhere; }
+.funding-ui .funding-ui-results-heading > span { color:#6a7965; font-size:12px; }
+.funding-ui .funding-ui-program { display:grid; grid-template-columns:minmax(0,1fr) 190px; gap:24px 36px; padding:27px 0; border-bottom:1px solid #cbd5c4; background:transparent; min-width:0; }
+.funding-ui .funding-ui-program-body { min-width:0; }
+.funding-ui .funding-ui-program-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; color:#60725c; font-size:12px; }
+.funding-ui .funding-ui-route-tag { padding:4px 8px; background:#e7eddf; color:#31503b; font-weight:650; }
+.funding-ui .funding-ui-program h3 { margin:13px 0 12px; font-size:22px; line-height:1.3; font-weight:600; letter-spacing:-.02em; color:#074632; }
+.funding-ui .funding-ui-program h3 button { padding:0; border:0; border-radius:0; min-height:0; background:transparent; font:inherit; color:inherit; text-align:left; cursor:pointer; }
+.funding-ui .funding-ui-program h3 button:hover { text-decoration:underline; text-underline-offset:4px; }
+.funding-ui .funding-ui-program p { margin:0; max-width:870px; font:400 15px/1.75 Inter,Arial,sans-serif; color:#435941; }
+.funding-ui .funding-ui-program-actions { display:flex; flex-direction:column; align-items:start; gap:7px; padding-top:34px; min-width:0; }
+.funding-ui .funding-ui-program-actions :is(button,a) { display:inline-flex; align-items:center; gap:12px; min-height:44px; padding:9px 0; border:0; border-radius:0; background:transparent; color:#31503b; font:600 13px/1.45 Inter,Arial,sans-serif; text-align:left; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.funding-ui .funding-ui-program-actions small { max-width:100%; color:#6a7965; font:400 11px/1.6 Inter,Arial,sans-serif; text-transform:none; letter-spacing:0; overflow-wrap:anywhere; }
+.funding-ui .funding-ui-empty { padding:34px 25px; background:#eef2e8; margin-top:20px; }
+.funding-ui .funding-ui-empty h3 { font-size:22px; letter-spacing:-.02em; font-weight:600; margin:0 0 12px; }
+.funding-ui .funding-ui-empty p { font-size:15px; line-height:1.65; margin:0 0 16px; }
+.funding-ui .funding-ui-empty button { background:#074632; color:#fbfaf5; padding:12px 17px; min-height:48px; border:0; border-radius:0; font:600 14px/1.5 Inter,Arial,sans-serif; cursor:pointer; }
+.funding-ui .funding-ui-archive { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:25px 50px; margin-top:38px; padding:28px; background:#eaf0e4; border:1px solid #d0dac7; }
+.funding-ui .funding-ui-archive h2 { font-size:27px; margin-bottom:12px; }
+.funding-ui .funding-ui-archive p { margin:0; max-width:620px; font-size:14px; color:#4f654b; line-height:1.7; }
+.funding-ui .funding-ui-archive-links { display:flex; flex-direction:column; align-items:start; gap:3px; }
+.funding-ui .funding-ui-archive-links a { display:flex; align-items:center; min-height:44px; color:#31503b; font:600 13px/1.5 Inter,Arial,sans-serif; text-underline-offset:4px; }
+.funding-ui .funding-ui-footnote { margin:21px 0 0; color:#627260; font-size:12px; line-height:1.75; max-width:1000px; }
+.funding-ui :is(a,button,input,select):focus-visible { outline:3px solid #1454ac; outline-offset:4px; }
+@media(max-width:1000px) {
+  .funding-ui .funding-ui-filters { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); }
+  .funding-ui #funding-ui-reset { justify-self:start; }
+  .funding-ui .funding-ui-program { grid-template-columns:minmax(0,1fr) 150px; gap:24px; }
+}
+@media(max-width:650px) {
+  .funding-ui .funding-ui-intro { padding:34px 0 26px; }
+  .funding-ui h1 { font-size:44px; }
+  .funding-ui .funding-ui-intro p { font-size:16px; line-height:1.65; }
+  .funding-ui .funding-ui-workspace { padding-top:29px; }
+  .funding-ui .funding-ui-section-heading { flex-direction:column; align-items:start; gap:15px; }
+  .funding-ui .funding-ui-route-tabs { gap:8px; }
+  .funding-ui .funding-ui-route-tabs button { font-size:13px; padding:10px 12px; gap:13px; flex-grow:1; }
+  .funding-ui .funding-ui-filters { grid-template-columns:minmax(0,1fr); padding:17px; gap:17px; }
+  .funding-ui #funding-ui-reset { min-height:44px; padding:5px 0; }
+  .funding-ui .funding-ui-program { grid-template-columns:minmax(0,1fr); gap:14px; padding:24px 0; }
+  .funding-ui .funding-ui-program h3 { font-size:21px; }
+  .funding-ui .funding-ui-program-actions { flex-direction:row; flex-wrap:wrap; gap:3px 22px; padding:0; }
+  .funding-ui .funding-ui-program-actions small { width:100%; }
+  .funding-ui .funding-ui-archive { grid-template-columns:minmax(0,1fr); padding:21px; gap:17px; }
+}
