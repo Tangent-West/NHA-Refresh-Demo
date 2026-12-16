@@ -744,7 +744,7 @@ function model() {
       "coal",
     ) +
     wrap(
-      `<p class="alert">Editable examples in USD. These are discussion assumptions, not prices or projected sales. Enter only incremental revenue beyond existing benefits.</p>${["Annual resource sponsors", "Enhanced profiles outside current benefits", "Aggregate research briefings"].map((s, j) => `<div class="forms"><strong>${s}</strong>${field("a" + j, "Units per year", [3, 20, 4][j], "number")}${field("b" + j, "Price per unit", [2500, 350, 1250][j], "number")}<h3 id="t${j}"></h3></div>`).join("")}<div class="panel">${field("cost", "Annual maintenance and delivery costs", 9000, "number")}</div><div class="actions"><button id="defaults">Reset examples</button></div><div id="totals" class="leaf panel" aria-live="polite"></div><h3 class="pad">What stays free?</h3><p>Keep source links, basic listings, search order and eligibility independent of payment. Label sponsored placements. Sell analysis of aggregated trends, never individual contact information, bids or farm locations. Suppress groups small enough to identify participants.</p>${btn("Return to board review", "#review")}`,
+      `<p class="alert">Editable examples in USD. These are discussion assumptions, not prices or projected sales. Enter only incremental revenue beyond existing benefits.</p>${["Annual resource sponsors", "Enhanced profiles outside current benefits", "Aggregate research briefings"].map((s, j) => `<div class="forms"><strong>${s}</strong>${field("a" + j, "Units per year", [3, 20, 4][j], "number")}${field("b" + j, "Price per unit", [2500, 350, 1250][j], "number")}<h3 id="t${j}"></h3></div>`).join("")}<div class="panel">${field("cost", "Annual maintenance and delivery costs", 9000, "number")}</div><div class="actions"><button id="defaults">Reset examples</button></div><section id="totals" class="nha-budget-summary" aria-live="polite" aria-atomic="true" aria-label="Illustrative annual budget"></section><h3 class="pad">What stays free?</h3><p>Keep source links, basic listings, search order and eligibility independent of payment. Label sponsored placements. Sell analysis of aggregated trends, never individual contact information, bids or farm locations. Suppress groups small enough to identify participants.</p>${btn("Return to board review", "#review")}`,
     );
   const money = (v) =>
       v.toLocaleString("en-US", {
@@ -760,8 +760,9 @@ function model() {
       total += z;
       $("t" + j).textContent = money(z);
     }
+    const costs = v("cost"), contribution = total - costs;
     $("totals").innerHTML =
-      `Annual gross revenue · ${money(total)}<div class="total">${money(total - v("cost"))}</div>Annual contribution after estimated costs`;
+      `<h2>Illustrative annual budget</h2><dl><div><dt>Annual gross revenue</dt><dd>${money(total)}</dd></div><div><dt>Estimated annual costs</dt><dd>${money(costs)}</dd></div><div class="nha-budget-net"><dt>Annual contribution after costs${contribution < 0 ? " · Shortfall" : ""}</dt><dd>${money(contribution)}</dd></div></dl>`;
   }
   main.querySelectorAll("input").forEach((e) => {
     e.min = 0;

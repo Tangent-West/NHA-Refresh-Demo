@@ -190,3 +190,18 @@ body #main .nha-report-list-copy .btn { margin:0; }
   body #main .nha-report-list-item figure { width:124px; }
   body #main .nha-report-list-copy h2 { font-size:31px; max-width:23ch; }
 }
+/* Budget discussion totals use a dedicated, high-contrast surface. */
+body #main .nha-budget-summary { margin:32px 0; padding:clamp(24px,3.5vw,44px); background:var(--nha-pale); color:var(--nha-forest); border:1px solid var(--nha-rule); min-width:0; }
+body #main .nha-budget-summary h2 { margin:0 0 28px; color:var(--nha-forest); font:400 clamp(28px,3vw,38px)/1.2 var(--nha-font-serif); letter-spacing:-.025em; }
+body #main .nha-budget-summary dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 40px; margin:0; }
+body #main .nha-budget-summary dl > div { min-width:0; }
+body #main .nha-budget-summary dt { color:var(--nha-forest); font:600 16px/1.5 var(--nha-font-sans); margin:0 0 10px; }
+body #main .nha-budget-summary dd { margin:0; color:var(--nha-forest); font:500 clamp(30px,3.5vw,44px)/1.15 var(--nha-font-sans); font-variant-numeric:tabular-nums; letter-spacing:-.035em; overflow-wrap:anywhere; }
+body #main .nha-budget-summary .nha-budget-net { grid-column:1/-1; border-top:1px solid var(--nha-rule); padding-top:26px; }
+body #main .nha-budget-summary .nha-budget-net dd { font:400 clamp(42px,5vw,68px)/1.1 var(--nha-font-serif); font-variant-numeric:tabular-nums; letter-spacing:-.035em; }
+@media(max-width:600px) {
+  body #main .nha-budget-summary dl { grid-template-columns:minmax(0,1fr); gap:24px; }
+  body #main .nha-budget-summary .nha-budget-net { padding-top:24px; }
+  body #main .nha-budget-summary dd { font-size:34px; }
+  body #main .nha-budget-summary .nha-budget-net dd { font-size:46px; }
+}
