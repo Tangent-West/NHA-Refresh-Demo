@@ -4,7 +4,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const text = value => typeof value === 'string' ? value.trim() : '';
   const collections = [
-    ['all','All moments'], ['summit-collaboration','Summits & collaboration'], ['national-mall','National Mall'], ['climate','Policy & climate'],
+    ['all','All moments'], ['national-mall','National Mall'], ['summit-collaboration','Summits & collaboration'], ['climate','Policy & climate'],
     ['trade-shows','Trade shows'], ['farm-aid','Farm Aid'], ['international','International visits'], ['archive','From the archive'],
   ];
   const collectionId = value => collections.some(([id]) => id === value) ? value : 'all';
