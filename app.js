@@ -859,7 +859,7 @@ function review() {
 Object.assign(pages, {
   news: () => window.NHANewsMedia.news(),
   media: () => window.NHANewsMedia.media(),
-  gallery: () => hero("Years in action.", "A selection of events, conversations and association work from the NHA archive.", "About NHA / Gallery") + window.NHAGallery.markup(),
+  gallery: collection => window.NHAGallery.markup(collection),
 });
 function route() {
   dia.close();
