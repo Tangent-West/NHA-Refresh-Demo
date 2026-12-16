@@ -15,3 +15,27 @@ html.nha-home-actions-mounted :is(a,button,input,select,textarea,[tabindex]) { s
   .nha-home-actions .nha-home-actions__button { min-width:0; max-width:calc(100% - 70px); font-size:13px; padding:11px 14px; }
 }
 @media print { .nha-home-actions,.nha-home-actions-space { display:none!important; } }
+/* The Policy message stays inside the existing cover; it is never a modal. */
+.nha-cover .nha-cover__action-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px 26px; margin-top:clamp(23px,2.4vw,40px); }
+.nha-cover .nha-cover__action-row > .nha-cover__cta { margin-top:0; }
+.nha-cover .nha-cover__watch { display:inline-flex; align-items:center; gap:9px; min-height:52px; padding:8px 0; border:0; border-radius:0; background:none; color:var(--nha-ivory,#fbfaf5); font:600 16px/1.4 var(--nha-font-sans,Inter,Arial,sans-serif); text-decoration:none; cursor:pointer; }
+.nha-cover .nha-cover__watch-icon { display:grid; place-items:center; flex:none; width:36px; height:36px; border:1px solid rgba(251,250,245,.65); border-radius:50%; background:rgba(251,250,245,.035); }
+.nha-cover .nha-cover__watch-icon .nha-policy-play-icon { width:18px; height:18px; }
+.nha-cover .nha-cover__watch[hidden],.nha-cover .nha-cover__policy-player[hidden] { display:none!important; }
+.nha-cover .nha-cover__watch:hover { color:var(--nha-lime,#d0fa49); }
+.nha-cover .nha-cover__watch:hover .nha-cover__watch-icon { border-color:var(--nha-lime,#d0fa49); background:rgba(208,250,73,.08); }
+.nha-cover .nha-cover__watch:focus-visible { outline:3px solid var(--nha-lime,#d0fa49); outline-offset:4px; }
+.nha-cover .nha-cover__policy-player { position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; padding:calc(var(--nha-home-header-height,104px) + 18px) var(--edge) 26px; background:var(--nha-charcoal,#22282a); }
+.nha-cover .nha-cover__policy-player > .nha-policy-player { flex:1; padding-top:68px; }
+.nha-cover .nha-cover__policy-player .nha-policy-player__bar { position:fixed; top:var(--nha-home-header-height,104px); left:var(--edge); right:var(--edge); z-index:6; background:var(--nha-charcoal,#22282a); border-bottom:1px solid #617568; }
+.nha-cover .nha-cover__policy-player .nha-policy-player__video { flex:1; height:100%; max-height:none; min-height:0; object-fit:contain; }
+.nha-cover--policy-message > :is(.nha-cover__text,.nha-cover__chapters,.nha-cover__playback,.nha-cover__sequence) { visibility:hidden; pointer-events:none; }
+@media(max-width:740px) {
+  .nha-cover .nha-cover__action-row { gap:8px 20px; margin-top:21px; }
+  .nha-cover .nha-cover__watch { min-height:44px; padding:4px 0; font-size:16px; }
+  .nha-cover .nha-cover__policy-player { padding:calc(var(--nha-home-header-height,72px) + 12px) var(--edge) 20px; }
+}
+@media(max-width:420px) {
+  .nha-cover .nha-cover__action-row { min-height:104px; align-content:flex-start; }
+}
+@media print { .nha-cover__watch,.nha-cover__policy-player { display:none!important; } }

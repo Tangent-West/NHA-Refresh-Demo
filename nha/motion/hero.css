@@ -10,6 +10,13 @@
 }
 .nha-cover__text{padding:clamp(156px,12.6vw,276px) var(--edge) clamp(45px,4.1vw,92px)}
 .nha-cover__label{font-weight:700;text-transform:uppercase;font-size:clamp(12px,.98vw,20px);letter-spacing:.175em}
+/* Local design draft: a compact credibility line stays in the dark left overlay. */
+.nha-cover__identity{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:14px 24px;width:fit-content;max-width:min(100%,50vw)}
+.nha-cover__trust{display:flex;align-items:center;gap:0;color:var(--ivory);font:500 13px/1.3 var(--nha-font-sans,Inter,Arial,sans-serif);letter-spacing:.01em}
+.nha-cover__trust-item{display:flex;align-items:center;gap:8px;min-width:0}
+.nha-cover__trust-item+ .nha-cover__trust-item{border-left:1px solid rgba(251,250,245,.32);padding-left:14px;margin-left:14px}
+.nha-cover__trust-item>svg{display:block;flex:none;width:20px;height:20px;color:inherit}
+.nha-cover__trust-item>span{display:block;white-space:nowrap}
 #main .nha-cover h1,.nha-cover h1{color:inherit;margin:.37em 0 .39em -.046em;font:400 6.39vw/1.035 var(--nha-font-serif,"Source Serif 4",Georgia,serif);letter-spacing:-.029em}
 .nha-cover__description{font-size:clamp(18px,1.6vw,34px);letter-spacing:-.018em;line-height:1.49;display:grid;width:min(44vw,28em)}
 .nha-cover__description span{display:block;grid-area:1/1}
@@ -38,6 +45,12 @@
   .nha-cover__stage::after{background:linear-gradient(180deg,#071d19d9,rgba(7,29,25,.45) 56px,transparent 94px,transparent 50%,var(--forest) 99.7%)}
   .nha-cover__text{padding:calc(var(--height) - 18px) var(--edge) 32px}
   .nha-cover__label{font-size:clamp(10px,2.58vw,14px);letter-spacing:.148em}
+  .nha-cover__identity{display:block;width:100%;max-width:100%}
+  .nha-cover__trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin-top:14px;max-width:360px;font-size:12px}
+  .nha-cover__trust-item{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px}
+  .nha-cover__trust-item+ .nha-cover__trust-item{padding-left:12px;margin-left:12px}
+  .nha-cover__trust-item>svg{width:18px;height:18px}
+  .nha-cover__trust-item>span{white-space:normal;overflow-wrap:normal}
   #main .nha-cover h1,.nha-cover h1{font-size:min(10.67vw,72px);letter-spacing:-.039em;margin:.48em 0 .47em -.045em}
   .nha-cover__description{width:100%;font-size:clamp(16px,4.23vw,20px);line-height:1.52}
   .nha-cover .nha-cover__cta{font-size:15px;min-width:min(100%,242px);min-height:52px;margin-top:21px}
@@ -61,3 +74,11 @@
 @media(prefers-reduced-motion:reduce){
   .nha-cover .nha-cover__playback{display:none}
 }
+
+/* One-pass story control is separate from the selected film's replay control. */
+.nha-cover .nha-cover__sequence{position:absolute;right:var(--edge);bottom:clamp(105px,9vw,220px);min-height:48px;max-width:148px;padding:10px 14px;border:1px solid #ffffffa6;border-radius:0;background:rgba(6,28,23,.82);color:var(--ivory);font:600 13px/1.3 var(--nha-font-sans,Inter,Arial,sans-serif);cursor:pointer}
+.nha-cover .nha-cover__sequence:hover{background:var(--forest);border-color:var(--lime)}
+.nha-cover .nha-cover__sequence[hidden]{display:none}
+.nha-cover .nha-cover__playback{right:calc(var(--edge) + 152px)}
+@media(max-width:740px){.nha-cover .nha-cover__sequence{top:calc(var(--height) - 82px);bottom:auto;max-width:144px}}
+@media(prefers-reduced-motion:reduce){.nha-cover .nha-cover__sequence{display:none}}

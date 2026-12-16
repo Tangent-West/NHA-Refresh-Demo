@@ -1,0 +1,24 @@
+/* One compact company row, with native manual scrolling when motion is paused. */
+body #main .nha-logo-strip { margin:24px 0 0; }
+.nha-logo-strip__toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; }
+body #main .nha-logo-strip__toolbar h3 { margin:0; color:var(--nha-forest); font:600 14px/1.4 var(--nha-font-sans,Inter,Arial,sans-serif); letter-spacing:0; }
+.nha-logo-strip__toolbar button { min-height:44px; padding:8px 0; border:0; border-radius:0; background:transparent; color:var(--nha-forest); font:500 14px/1.4 var(--nha-font-sans,Inter,Arial,sans-serif); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.nha-logo-strip__toolbar button[hidden] { display:none; }
+body #main .nha-logo-strip__viewport { height:110px; overflow-x:auto; overflow-y:hidden; scroll-behavior:auto; overflow-anchor:none; scrollbar-width:thin; border:solid var(--nha-rule); border-width:1px 0; padding:4px 0; }
+body #main .nha-logo-strip.is-logo-moving .nha-logo-strip__viewport { scrollbar-width:none; }
+body #main .nha-logo-strip.is-logo-moving .nha-logo-strip__viewport::-webkit-scrollbar { display:none; }
+body #main .nha-logo-strip__group { display:flex; flex-wrap:nowrap; gap:22px; width:max-content; padding-right:22px; border:0; }
+body #main .nha-logo-strip__group > :is(a,.nha-network-logo) { flex:0 0 148px; width:148px; min-height:88px; padding:12px 4px; border:0; }
+body #main .nha-home-network .nha-network-allies { margin:24px 0 0; }
+body #main .nha-home-network .nha-network-allies h3 { margin:0 0 8px; font:600 14px/1.4 var(--nha-font-sans,Inter,Arial,sans-serif); letter-spacing:0; }
+body #main .nha-home-network .nha-network-allies .nha-network-logos { display:flex; flex-wrap:nowrap; gap:22px; overflow-x:auto; border:0; scrollbar-width:thin; }
+body #main .nha-home-network .nha-network-allies .nha-network-logos > :is(a,.nha-network-logo) { flex:0 0 148px; width:148px; min-height:88px; padding:12px 4px; border:0; }
+body #main .nha-network-membership-action { margin:22px 0 30px; }
+.nha-logo-strip :is(button,[tabindex]):focus-visible { outline:3px solid var(--nha-policy-blue); outline-offset:3px; }
+@media(max-width:600px) {
+  body #main .nha-logo-strip__group > :is(a,.nha-network-logo),
+  body #main .nha-home-network .nha-network-allies .nha-network-logos > :is(a,.nha-network-logo) { flex-basis:142px; width:142px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nha-logo-strip * { scroll-behavior:auto; }
+}

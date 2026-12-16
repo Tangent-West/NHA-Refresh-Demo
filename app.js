@@ -25,6 +25,27 @@ const hero = (n, p, k = "Industry resources", cl = "leaf", cta = "") => {
   return `<section class="banner ${cl}${visual ? " banner-with-photo" : ""}"><div class="banner-copy">${tag(k)}<h1>${n}</h1><p>${p}</p>${cta}</div>${visual ? `<figure class="banner-photo"><img src="assets/${visual[0]}" alt="${visual[1]}"><figcaption>${visual[2]}</figcaption></figure>` : ""}</section>`;
 };
 const mediaURL = path => window.NHAMedia.base + path;
+const networkLogos = ({featured=false}={}) => {
+  const network=window.NHAMemberNetwork;
+  const valid=entry=>entry&&typeof entry.name==='string'&&typeof entry.logo==='string'&&entry.logo.startsWith('assets/member-logos/')&&!entry.logo.includes('..');
+  const select=entries=>(entries||[]).filter(valid).filter(entry=>!featured||entry.home!==false);
+  const companies=select(network?.companies),allies=select(network?.allies);
+  const mark=entry=>{
+    const colorLogo=typeof entry.colorLogo==='string'&&entry.colorLogo.startsWith('assets/member-logos/')&&!entry.colorLogo.includes('..')?entry.colorLogo:null;
+    const mode=(entry.monochrome==='silhouette'?' nha-network-silhouette':entry.monochrome==='reverse'?' nha-network-reverse':'')+(entry.keepMonochrome?' nha-network-keep-monochrome':'');
+    const size=(value,fallback,min,max)=>Number.isFinite(value)?Math.max(min,Math.min(max,value)):fallback;
+    const style=`--logo-width:${size(entry.logoWidth,124,56,160)}px;--logo-height:${size(entry.logoHeight,50,36,56)}px;--logo-scale:${size(entry.logoScale,1,.65,1.6)}`;
+    const image=`<span class="nha-network-logo-art" style="${style}"><img class="nha-network-mark${mode}" src="${esc(entry.logo)}" alt="${esc(entry.name)}" loading="lazy" decoding="async">${colorLogo?`<img class="nha-network-color" src="${esc(colorLogo)}" alt="" aria-hidden="true" loading="lazy" decoding="async">`:''}</span>`;
+    return typeof entry.url==='string'&&/^https?:\/\//.test(entry.url)?`<a class="${colorLogo?'nha-network-has-color':''}" href="${esc(entry.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(entry.name)} website (opens in a new tab)" title="${esc(entry.name)}">${image}</a>`:`<div class="nha-network-logo" title="${esc(entry.name)}">${image}</div>`;
+  };
+  if(featured){
+    const strip=companies.length?`<section class="nha-logo-strip" data-nha-logo-strip aria-label="Companies across the hemp industry"><div class="nha-logo-strip__toolbar"><h3>Across the hemp industry</h3><button type="button" data-logo-toggle aria-pressed="false" hidden>Pause logos</button></div><div class="nha-logo-strip__viewport" data-logo-viewport tabindex="0" aria-label="Company logos; scroll horizontally to explore"><div class="nha-network-logos nha-logo-strip__group" data-logo-group>${companies.map(mark).join('')}</div></div></section>`:'';
+    const partners=allies.length?`<section class="nha-network-group nha-network-allies" aria-label="Allied partners"><h3>Allied partners</h3><div class="nha-network-logos">${allies.map(mark).join('')}</div></section>`:'';
+    return strip+partners+`<div class="actions nha-network-membership-action">${a("Become a member", "#join", "btn")}</div>`;
+  }
+  const groups=[['NHA members',companies.filter(entry=>entry.verifiedStatus==='member')],['Across the hemp industry',companies.filter(entry=>entry.verifiedStatus!=='member')],['Allied partners',allies]];
+  return groups.filter(([,entries])=>entries.length).map(([title,entries])=>`<section class="nha-network-group" aria-label="${esc(title)}"><h3>${esc(title)}</h3><div class="nha-network-logos">${entries.map(mark).join('')}</div></section>`).join('');
+};
 const resourceCardMedia = (index) => index === 0
   ? `<div class="resource-card-media resource-card-events"><img src="assets/events-field-visit.jpg" alt="Two people standing together in a green field" loading="lazy" width="2047" height="1365"><span>People in agriculture</span></div>`
   : index === 1
@@ -101,7 +122,7 @@ function home() {
       </article>
     </section>` +
     wrap(`<div class="section-title"><div>${tag("Industry resources")}<h2>Put the industry<br><em>within reach.</em></h2></div><p class="section-intro">Find the next connection, opportunity or route forward.</p></div>${rows(resourceLinks.slice(0,3))}<div class="actions">${a("View all industry resources ↗", "#resources", "text-link")}</div>`, "resource-section") +
-    wrap(`<div class="section-title"><div>${tag("Members & partners")}<h2>Built around<br><em>the people.</em></h2></div><p class="section-intro">Growers, processors, manufacturers and allied organizations bring different experience to a shared industry.</p></div>${rows([["Meet the network","Businesses, affiliates and coalition partners.","#members"],["Find a business","Connect growers with the businesses turning the crop into useful materials.","#directory"],["Research & surveys","Industry experience, documented findings.","#research"],["About NHA","A bipartisan voice for American hemp.","#about"]])}`, "tint") +
+    wrap(`<div class="section-title"><div>${tag("Members & partners")}<h2>Built around<br><em>the people.</em></h2></div><p class="section-intro">Growers, processors, manufacturers and allied organizations bring different experience to a shared industry.</p></div>${networkLogos({featured:true})}${rows([["Meet the network","Businesses, affiliates and coalition partners.","#members"],["Find a business","Connect growers with the businesses turning the crop into useful materials.","#directory"],["Research & surveys","Industry experience, documented findings.","#research"],["About NHA","A bipartisan voice for American hemp.","#about"]])}`, "tint nha-home-network") +
     wrap(`<div class="section-title"><div>${tag("Be part of what comes next")}<h2>A place in the conversation.</h2></div>${btn("Explore NHA membership", "#join")}</div>`, "membership-invitation");
   let action;
   homeCover = window.mountNhaHero($("nha-home-cover"), {
@@ -163,6 +184,7 @@ const pages = {
       `<div class="split"><div><img class="feature subject-safe" src="assets/harvest-equipment.jpg" alt="A complete harvesting implement beside a field"><h2 class="book" style="margin-top:24px">From farms to federal policy</h2><span class="eyebrow">Proposed mission · Demo copy for review</span><p>Our mission is to advance hemp as a foundation for American agriculture, manufacturing, and innovation—connecting growers, businesses, researchers, and policymakers to build markets, strengthen rural economies, and turn hemp’s potential into lasting opportunity.</p><p><b>Executive Director</b> · Sully Sullivan</p></div><div>${rows(
         [
           ["Board of Directors", "Read individual biographies.", "#board"],
+          ["Gallery", "Moments from NHA’s events, visits and association work.", "#gallery"],
           [
             "Advisory committees",
             "Domestic, international and social equity initiatives.",
@@ -202,13 +224,15 @@ const pages = {
       `<div class="split"><div>${contact}</div><div>${btn("Join the newsletter", signup)}<div class="actions contact-social" aria-label="Social media">${social}</div></div></div>`,
     ),
   policy: () =>
-    hero(
+    (window.NHAPolicyVideo?.available() && window.NHAMedia.policyMessage.goalAmount
+      ? window.NHAPolicyVideo.markup() + wrap(`<div class="nha-policy-overview">${tag("Policy & advocacy")}<h2>Federal hemp policy</h2><p>How do decisions in Washington affect what farmers can plant and what manufacturers can buy?</p>${btn("Review legislation", NHA + "legislation/")}</div>`, "nha-policy-overview-section")
+      : hero(
       "Federal hemp policy",
       "How do decisions in Washington affect what farmers can plant and what manufacturers can buy?",
       "Policy & advocacy",
       "leaf",
       btn("Review legislation", NHA + "legislation/"),
-    ) +
+    )) +
     wrap(
       `<div class="split"><img class="feature" src="assets/policy-still.jpg" alt="U.S. Capitol">${
         "<div>" +
@@ -340,13 +364,13 @@ const pages = {
   members: () =>
     hero(
       "Members & partners",
-      "Explore NHA’s business members, association partners and allied organizations.",
+      "Meet businesses and allied organizations working across the hemp industry.",
       "Membership",
       "leaf",
       btn("Compare membership options", "#join"),
     ) +
     wrap(
-      rows([
+      networkLogos() + rows([
         [
           "NHA business members",
           "Find member companies by sector.",
@@ -372,7 +396,7 @@ const pages = {
     ),
   join: () =>
     hero("Join NHA", "Bring your experience to a national conversation about hemp’s future.", "Membership") +
-    wrap(`<div class="membership-intro"><h2>One industry.<br><em>Many perspectives.</em></h2><p>Connect with the National Hemp Association’s work in policy, research and industry development. Explore the current membership options and benefits directly with NHA.</p></div><div class="membership-pillars"><article><span class="resource-number">01 / A voice</span><h3>Policy & advocacy</h3><p>Follow the issues affecting growers and businesses and contribute your perspective.</p></article><article><span class="resource-number">02 / A connection</span><h3>Industry relationships</h3><p>Meet the businesses, associations and people working across the hemp supply chain.</p></article><article><span class="resource-number">03 / A resource</span><h3>Research & information</h3><p>Explore industry findings, market reports and practical resources.</p></article></div><div class="actions">${btn("Current membership & enrollment", NHA + "membership-has-its-advantages-2/")}${a("Ask about membership", "mailto:info@nationalhempassociation.org")}</div><p class="small">Membership categories, prices and benefits follow NHA’s current enrollment terms.</p>`),
+    wrap(`<div class="membership-intro"><h2>One industry.<br><em>Many perspectives.</em></h2><p>Connect with the National Hemp Association’s work in policy, research and industry development. Explore the current membership options and benefits directly with NHA.</p></div><div class="membership-pillars"><article><span class="resource-number">01 / A voice</span><h3>Policy & advocacy</h3><p>Follow the issues affecting growers and businesses and contribute your perspective.</p></article><article><span class="resource-number">02 / A connection</span><h3>Industry relationships</h3><p>Meet the businesses, associations and people working across the hemp supply chain.</p></article><article><span class="resource-number">03 / A resource</span><h3>Research & information</h3><p>Explore industry findings, market reports and practical resources.</p></article></div><div class="actions">${btn("Current membership & enrollment", NHA + "membership-has-its-advantages-2/")}${a("Ask about membership", "mailto:info@nationalhempassociation.org")}</div><p class="small">Membership categories, prices and benefits follow NHA’s current enrollment terms.</p><section class="nha-membership-pin" aria-labelledby="membership-pin-title"><figure><img src="assets/nha-gold-founder-silver-member.png" alt="Gold Founder and Silver Member NHA pin designs" loading="lazy"><figcaption>Gold Founder and Silver Member · Designs for review</figcaption></figure><div>${tag("NHA membership")}<h2 id="membership-pin-title">Founding the next chapter of American hemp.</h2><p>Bring your experience to the work connecting American agriculture, manufacturing and policy.</p>${a("Become a founding member of NHA", "#policy", "btn")}</div></section>${window.NHAGohFilm?.markup({foundingCTA:false}) || ""}`),
   "membership-proposal": () =>
     hero(
       "Join NHA",
@@ -385,7 +409,7 @@ const pages = {
   sitemap: () =>
     hero("Site map", "Find your way around the National Hemp Association.", "Navigation") +
     wrap(
-      `<div class="footgrid">${groups.join("").replaceAll("<a ", '<a style="display:block;margin:12px 0" ')}<div><h3>Site information</h3>${rows([["Contact NHA", "Washington, DC", "#contact"], ["Disclaimers", "Sources and privacy", "#disclaimer"], ["Privacy policy", "NHA website", NHA + "wpautoterms/privacy-policy/"], ["Terms & conditions", "NHA website", NHA + "wpautoterms/terms-and-conditions/"]])}</div></div>`,
+      `<div class="footgrid">${groups.join("").replaceAll("<a ", '<a style="display:block;margin:12px 0" ')}<div><h3>Site information</h3>${rows([["Gallery", "Events, visits and association work.", "#gallery"], ["Media Contact", "Press inquiries and NHA resources.", "#media"], ["News & coverage", "NHA press mentions and industry reporting.", "#news"], ["Contact NHA", "Washington, DC", "#contact"], ["Disclaimers", "Sources and privacy", "#disclaimer"], ["Privacy policy", "NHA website", NHA + "wpautoterms/privacy-policy/"], ["Terms & conditions", "NHA website", NHA + "wpautoterms/terms-and-conditions/"]])}</div></div>`,
     ),
   disclaimer: () =>
     hero(
@@ -832,6 +856,11 @@ function review() {
     }
   };
 }
+Object.assign(pages, {
+  news: () => window.NHANewsMedia.news(),
+  media: () => window.NHANewsMedia.media(),
+  gallery: () => hero("Years in action.", "A selection of events, conversations and association work from the NHA archive.", "About NHA / Gallery") + window.NHAGallery.markup(),
+});
 function route() {
   dia.close();
   let [k, id] = location.hash.slice(1).split("/");

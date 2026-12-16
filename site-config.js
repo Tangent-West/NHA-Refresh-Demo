@@ -16,7 +16,8 @@
       about: [
         ['Board of Directors', page('board')], ['Advisory committees', page('committees')],
         ['Members & partners', page('members')], ['Member login', live + 'wp-admin/'],
-        ['Join NHA', page('join')], ['Contact NHA', page('contact')],
+        ['Join NHA', page('join')], ['Gallery', page('gallery')],
+        ['Media Contact', page('media')], ['Contact NHA', page('contact')],
       ],
       trade: [
         ['Hemp Supply & Trade Map', url('hemp-supply-trade-map/')],
@@ -25,6 +26,7 @@
       ],
       research: [
         ['Research & surveys', page('research')], ['Reports & publications', page('reports')],
+        ['News & coverage', page('news')],
       ],
       resources: [
         ['Events', page('events')], ['Hemp Supply & Trade Map', url('hemp-supply-trade-map/')],
@@ -34,14 +36,14 @@
     },
     navigationSections: {
       board: 'about', bio: 'about', committees: 'about', contact: 'about',
-      reports: 'research', events: 'resources', grants: 'resources',
+      reports: 'research', news: 'research', media: 'about', gallery: 'about', events: 'resources', grants: 'resources',
       directory: 'resources', facility: 'resources', finance: 'resources', join: 'about', members: 'about',
     },
     groups: {
       Association: [
         ['About NHA', page('about')], ['Board of Directors', page('board')],
         ['Advisory committees', page('committees')], ['Members & partners', page('members')],
-        ['Member login', live + 'wp-admin/'], ['Join NHA', page('join')], ['Contact us', page('contact')],
+        ['Member login', live + 'wp-admin/'], ['Join NHA', page('join')], ['Gallery', page('gallery')], ['Contact us', page('contact')],
       ],
       'Industry tools': [
         ['Events', page('events')], ['Supply & Trade Map', url('hemp-supply-trade-map/')],
@@ -51,11 +53,12 @@
       Explore: [
         ['Policy', page('policy')], ['International trade', page('trade')],
         ['Research & surveys', page('research')], ['Reports', page('reports')],
-        ['Blog', live + 'nha-blogs/'], ['Resources', page('resources')],
+        ['News & coverage', page('news')], ['Blog', live + 'nha-blogs/'], ['Resources', page('resources')],
         ['Education · Goodness of Hemp', 'https://thegoodnessofhemp.org/'],
+        ['Buy American hemp', 'https://tangent-west.github.io/GOH_surfside/website/#/shop'],
       ],
       Connect: [
-        ['Contact NHA', page('contact')], ['Join the mailing list', 'https://visitor.r20.constantcontact.com/d.jsp?f=11fb4f59-ead4-438a-b7ff-c55b7be4d3c6&llr=vve56arab&m=1117796635317&p=oi&sit=ppdva98ib'],
+        ['Contact NHA', page('contact')], ['Media Contact', page('media')], ['Join the mailing list', 'https://visitor.r20.constantcontact.com/d.jsp?f=11fb4f59-ead4-438a-b7ff-c55b7be4d3c6&llr=vve56arab&m=1117796635317&p=oi&sit=ppdva98ib'],
         ['Site map', page('sitemap')],
         ['Disclaimers', page('disclaimer')], ['Privacy policy', live + 'wpautoterms/privacy-policy/'],
         ['Terms & conditions', live + 'wpautoterms/terms-and-conditions/'],

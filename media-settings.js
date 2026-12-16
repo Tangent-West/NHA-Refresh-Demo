@@ -9,7 +9,17 @@
     base:'nha/',
     headline:['A stronger America','grows hemp.'],
     label:'National Hemp Association',
+    trustIndicators:[
+      {label:'14+ Years',icon:'shield'},
+      {label:'Bipartisan',icon:'scales'},
+      {label:'Trusted Network',icon:'globe'},
+    ],
     brand:{mark:'images/nha-white.png',name:'National Hemp Association'},
+    // Optional local demonstration message; disable this single entry to remove its players.
+    policyMessage:{enabled:true,demoOnly:true,title:'Pushing Progress',video:'media/policy-message.mp4',poster:'media/policy-campaign-poster.png',width:1280,height:720,duration:82,
+      goalLabel:'Six-month fundraising goal',goalAmount:'$693,000',
+      description:'Help bring growers to congressional briefings, fund legislative drafting and build a public policy tracker.',
+      partnerUrl:'mailto:info@nationalhempassociation.org?subject=Founding%20partner%20inquiry'},
     transition:{crossfade:800,push:3600,textOut:200,textIn:290},
     homepage:{
       field:{still:'images/GOH-159.jpg',alt:'People visiting a hemp field, with the crop in the foreground',width:2048,height:633,focus:'58% center'},

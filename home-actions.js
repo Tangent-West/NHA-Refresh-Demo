@@ -9,6 +9,33 @@
     const inner=document.createElement('div');inner.className='nha-home-actions__inner';
     const brand=document.createElement('span');brand.className='nha-home-actions__brand';brand.setAttribute('aria-label','National Hemp Association');
     const media=window.NHAMedia;
+    const cover=hero.querySelector('.nha-cover'),policyVideo=window.NHAPolicyVideo;
+    let watch=null,policySlot=null,actionRow=null,policyPlayer=null;
+    const inertBefore=new Map();
+    const policyEvent=open=>hero.dispatchEvent(new CustomEvent('nha:policy-message',{detail:{open},bubbles:true}));
+    const restoreHero=()=>{
+      cover?.classList.remove('nha-cover--policy-message');
+      if(policySlot)policySlot.hidden=true;
+      if(watch)watch.setAttribute('aria-expanded','false');
+      for(const [node,inert]of inertBefore)node.inert=inert;
+      inertBefore.clear();
+    };
+    if(cover&&policyVideo?.available()) {
+      actionRow=document.createElement('div');actionRow.className='nha-cover__action-row';
+      action.parentNode.insertBefore(actionRow,action);actionRow.appendChild(action);
+      watch=document.createElement('button');watch.type='button';watch.className='nha-cover__watch';watch.innerHTML='<span class="nha-cover__watch-icon">'+policyVideo.playIcon+'</span><span>Watch video</span>';
+      watch.setAttribute('aria-label','Watch '+(media?.policyMessage?.title||'Pushing Progress')+' campaign film');
+      watch.setAttribute('aria-expanded','false');watch.setAttribute('aria-controls','nha-home-policy-player');
+      actionRow.appendChild(watch);
+      policySlot=document.createElement('div');policySlot.id='nha-home-policy-player';policySlot.className='nha-cover__policy-player';policySlot.hidden=true;cover.appendChild(policySlot);
+      watch.addEventListener('click',()=>{
+        if(policyPlayer)return;
+        policySlot.hidden=false;cover.classList.add('nha-cover--policy-message');watch.setAttribute('aria-expanded','true');
+        for(const node of [cover.querySelector('.nha-cover__text'),cover.querySelector('.nha-cover__chapters'),cover.querySelector('.nha-cover__playback'),cover.querySelector('.nha-cover__sequence')].filter(Boolean)){inertBefore.set(node,node.inert);node.inert=true;}
+        policyPlayer=policyVideo.open(policySlot,{returnFocus:watch,onOpen(){policyEvent(true);schedule();},onClose(){policyPlayer=null;restoreHero();policyEvent(false);schedule();}});
+        if(!policyPlayer)restoreHero();
+      });
+    }
     if(media?.brand?.mark) {
       const image=document.createElement('img');image.src=new URL(media.brand.mark,new URL(media.base,document.baseURI)).href;image.alt='NHA';image.width=54;image.height=26;brand.appendChild(image);
     } else brand.textContent='NHA';
@@ -23,7 +50,7 @@
       frame=0;if(destroyed)return;
       const height=window.innerHeight||document.documentElement.clientHeight;
       const bounds=action.getBoundingClientRect(),end=footer?.getBoundingClientRect();
-      const show=hero.isConnected && action.isConnected && bounds.height>0 && bounds.bottom<=0 && !(end&&visible(end,height)) && !document.hidden;
+      const show=!policyPlayer && hero.isConnected && action.isConnected && bounds.height>0 && bounds.bottom<=0 && !(end&&visible(end,height)) && !document.hidden;
       if(bar.hidden===!show)return;
       if(!show&&!document.hidden&&bar.contains(document.activeElement)) {
         const next=visible(bounds,height)?action:footer?.querySelector('a,button')||action;
@@ -47,11 +74,14 @@
       if(destroyed)return;
       link.textContent=label??action.firstElementChild?.textContent??action.textContent;
       link.setAttribute('href',url??action.getAttribute('href'));
+      // The campaign message stays available while each chapter keeps its own CTA.
       schedule();
     }
     update();
     return Object.freeze({update,destroy(){
       if(destroyed)return;destroyed=true;
+      policyPlayer?.close({focus:false});restoreHero();policySlot?.remove();
+      if(actionRow){actionRow.parentNode?.insertBefore(action,actionRow);actionRow.remove();}
       window.cancelAnimationFrame(frame);intersection?.disconnect();resize?.disconnect();
       window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);
       document.removeEventListener('visibilitychange',schedule);document.removeEventListener('focusin',keepFocusVisible);
