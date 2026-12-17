@@ -16,9 +16,8 @@
     ],
     brand:{mark:'images/nha-white.png',name:'National Hemp Association'},
     // Optional local demonstration message; disable this single entry to remove its players.
-    policyMessage:{enabled:true,demoOnly:true,title:'Pushing Progress',video:'media/policy-message.mp4',poster:'media/policy-campaign-poster.png',width:1280,height:720,duration:82,
-      goalLabel:'Six-month fundraising goal',goalAmount:'$693,000',
-      description:'Help bring growers to congressional briefings, fund legislative drafting and build a public policy tracker.',
+    policyMessage:{enabled:true,demoOnly:true,title:'Pushing Progress',video:'media/policy-founding-partner.mp4',poster:'media/policy-campaign-poster.png',width:1280,height:720,duration:58,
+      description:'Bring growers into congressional briefings, help shape hemp policy and track legislative progress.',
       partnerUrl:'mailto:info@nationalhempassociation.org?subject=Founding%20partner%20inquiry'},
     transition:{crossfade:800,push:3600,textOut:200,textIn:290},
     homepage:{

@@ -11,9 +11,29 @@
   function markup() {
     if(!available())return '';
     const config=settings();
-    if(config.goalLabel&&config.goalAmount&&config.partnerUrl){
-      const duration=Number.isFinite(config.duration)?String(Math.floor(config.duration/60)).padStart(2,'0')+':'+String(config.duration%60).padStart(2,'0'):'';
-      return `<section class="nha-policy-video nha-policy-video--campaign" aria-labelledby="policy-message-title"><div class="nha-policy-campaign__backdrop" aria-hidden="true"><img src="${esc(mediaURL(config.poster))}" alt="" decoding="async"></div><div class="nha-policy-campaign__copy"><span class="eyebrow">Policy campaign</span><h1 id="policy-message-title">${esc(config.title)}</h1><p class="nha-policy-campaign__goal-label">${esc(config.goalLabel)}</p><p class="nha-policy-campaign__goal">${esc(config.goalAmount)}</p><p class="nha-policy-campaign__description">${esc(config.description)}</p><a class="nha-policy-campaign__partner" href="${esc(config.partnerUrl)}">Become a founding partner</a>${config.demoOnly?'<p class="nha-policy-campaign__note">Campaign proposal for review.</p>':''}</div><div class="nha-policy-campaign__film"><div class="nha-policy-video__slot" data-nha-policy-player><button type="button" class="nha-policy-video__launch" data-nha-policy-open aria-label="Watch ${esc(config.title)} campaign film"><img src="${esc(mediaURL(config.poster))}" alt="" width="${config.width}" height="${config.height}" decoding="async"><span><span class="nha-policy-video__watch-label">${playIcon}<span>Watch campaign film</span></span><span>${duration}</span></span></button></div></div></section>`;
+    if(config.partnerUrl){
+      const seconds=Number.isFinite(config.duration)?Math.floor(config.duration):0;
+      const duration=seconds>0
+        ? `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`
+        : '';
+      return `<section class="nha-policy-video nha-policy-video--campaign" aria-labelledby="policy-message-title">
+        <div class="nha-policy-campaign__backdrop" aria-hidden="true"><img src="${esc(mediaURL(config.poster))}" alt="" decoding="async"></div>
+        <div class="nha-policy-campaign__copy">
+          <span class="eyebrow">Policy campaign</span>
+          <h1 id="policy-message-title">${esc(config.title)}</h1>
+          <p class="nha-policy-campaign__description">${esc(config.description)}</p>
+          <a class="nha-policy-campaign__partner" href="${esc(config.partnerUrl)}">Become a founding partner</a>
+          ${config.demoOnly?'<p class="nha-policy-campaign__note">Campaign proposal for review.</p>':''}
+        </div>
+        <div class="nha-policy-campaign__film">
+          <div class="nha-policy-video__slot" data-nha-policy-player>
+            <button type="button" class="nha-policy-video__launch" data-nha-policy-open aria-label="Watch ${esc(config.title)} campaign film">
+              <img src="${esc(mediaURL(config.poster))}" alt="" width="${config.width}" height="${config.height}" decoding="async">
+              <span><span class="nha-policy-video__watch-label">${playIcon}<span>Watch campaign film</span></span>${duration?`<span>${duration}</span>`:''}</span>
+            </button>
+          </div>
+        </div>
+      </section>`;
     }
     return `<section class="nha-policy-video" aria-labelledby="policy-message-title"><div class="nha-policy-video__intro"><span class="eyebrow">${config.demoOnly?'Demonstration video':'Policy &amp; advocacy'}</span><h2 id="policy-message-title">${esc(config.title)}</h2></div><div class="nha-policy-video__slot" data-nha-policy-player><button type="button" class="nha-policy-video__launch" data-nha-policy-open aria-label="Watch ${esc(config.title)}"><img src="${esc(mediaURL(config.poster))}" alt=""${config.width&&config.height?` width="${config.width}" height="${config.height}"`:''} loading="lazy"><span>Watch video ${playIcon}</span></button></div></section>`;
   }

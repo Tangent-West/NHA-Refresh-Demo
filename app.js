@@ -224,7 +224,7 @@ const pages = {
       `<div class="split"><div>${contact}</div><div>${btn("Join the newsletter", signup)}<div class="actions contact-social" aria-label="Social media">${social}</div></div></div>`,
     ),
   policy: () =>
-    (window.NHAPolicyVideo?.available() && window.NHAMedia.policyMessage.goalAmount
+    (window.NHAPolicyVideo?.available() && window.NHAMedia.policyMessage.partnerUrl
       ? window.NHAPolicyVideo.markup() + wrap(`<div class="nha-policy-overview">${tag("Policy & advocacy")}<h2>Federal hemp policy</h2><p>How do decisions in Washington affect what farmers can plant and what manufacturers can buy?</p>${btn("Review legislation", NHA + "legislation/")}</div>`, "nha-policy-overview-section")
       : hero(
       "Federal hemp policy",
