@@ -1198,6 +1198,46 @@
     "yearLabel": "Fort Benton, Montana · October 17, 2024",
     "sourceLabel": "National Hemp Association",
     "sourceURL": "https://nationalhempassociation.org/the-goodness-of-hemp-summit-recap/"
+  },
+  {
+    "id": "exhibit-39",
+    "guideNumber": 39,
+    "collection": "farm-aid",
+    "album": "farm16",
+    "albumLabel": "Farm Aid",
+    "kind": "photo",
+    "src": "assets/gallery/nha-exhibit-39-micah-nelson-raises-a-guitar.webp",
+    "thumbnail": "assets/gallery/nha-exhibit-39-micah-nelson-raises-a-guitar-sm.webp",
+    "width": 1196,
+    "height": 1800,
+    "thumbnailWidth": 720,
+    "thumbnailHeight": 1084,
+    "title": "Micah Nelson raises a guitar",
+    "alt": "Micah Nelson raises a guitar beside a microphone on the Farm Aid stage.",
+    "caption": "Micah Nelson raises the hemp guitar he played at Farm Aid. He joined the National Hemp Association’s board in 2016.",
+    "sourceLabel": "Still Is Still Moving",
+    "yearLabel": "Farm Aid · September 17, 2016",
+    "sourceURL": "https://stillisstillmoving.com/willienelson/micah-nelson-farm-aid-2016/"
+  },
+  {
+    "id": "exhibit-40",
+    "guideNumber": 40,
+    "collection": "farm-aid",
+    "album": "farm16",
+    "albumLabel": "Farm Aid",
+    "kind": "photo",
+    "src": "assets/gallery/nha-exhibit-40-micah-nelson-performing.webp",
+    "thumbnail": "assets/gallery/nha-exhibit-40-micah-nelson-performing-sm.webp",
+    "width": 1608,
+    "height": 1068,
+    "thumbnailWidth": 720,
+    "thumbnailHeight": 478,
+    "title": "Micah Nelson performing",
+    "alt": "Micah Nelson plays guitar onstage with his band.",
+    "caption": "Nelson played the hemp guitar during his Farm Aid set with Insects vs. Robots.",
+    "sourceLabel": "Still Is Still Moving",
+    "yearLabel": "Farm Aid · September 17, 2016",
+    "sourceURL": "https://stillisstillmoving.com/willienelson/micah-nelson-farm-aid-2016/"
   }
 ]);
 })();
