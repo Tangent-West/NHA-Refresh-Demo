@@ -25,6 +25,7 @@ const hero = (n, p, k = "Industry resources", cl = "leaf", cta = "") => {
   return `<section class="banner ${cl}${visual ? " banner-with-photo" : ""}"><div class="banner-copy">${tag(k)}<h1>${n}</h1><p>${p}</p>${cta}</div>${visual ? `<figure class="banner-photo"><img src="assets/${visual[0]}" alt="${visual[1]}"><figcaption>${visual[2]}</figcaption></figure>` : ""}</section>`;
 };
 const mediaURL = path => window.NHAMedia.base + path;
+const atlasLockup = `<span class="atlas-name">${MAP_NAME}</span><span class="atlas-lockup" aria-hidden="true"><img src="nha/images/nha-white.png" width="1164" height="494" alt=""><span class="atlas-word">Atlas</span></span>`;
 const networkLogos = ({featured=false}={}) => {
   const network=window.NHAMemberNetwork;
   const valid=entry=>entry&&typeof entry.name==='string'&&typeof entry.logo==='string'&&entry.logo.startsWith('assets/member-logos/')&&!entry.logo.includes('..');
@@ -51,7 +52,10 @@ const resourceCardMedia = (index) => index === 0
   : index === 1
   ? `<div class="resource-card-media resource-card-trade-photo"><img src="${esc(mediaURL(window.NHAMedia.chapters[3].still))}" alt="Container vessel alongside cranes at an international cargo terminal" loading="lazy"><span>Trade &amp; logistics</span></div>`
   : `<div class="resource-card-media resource-card-funding" role="img" aria-label="Funding routes: grants, loans and capital"><div class="funding-visual" aria-hidden="true"><span class="funding-visual-label">Ideas into opportunity</span><div class="funding-visual-routes"><span>Grants</span><span>Loans</span><span>Capital</span></div><div class="funding-visual-line"></div><strong>Find a way forward.</strong></div></div>`;
-const resourceCards = (items, primary = false) => `<div class="resource-cards${primary ? " resource-cards-primary" : ""}">${items.map(([name, description, url], i) => a(`${resourceCardMedia(i)}<div class="resource-card-content"><span class="resource-number">${String(i + 1).padStart(2, "0")} / ${i === 1 ? "Trade & logistics" : i === 0 ? "Industry calendar" : "Funding resources"}</span><h3>${name}</h3><p>${description}</p><span class="resource-action">Explore <span aria-hidden="true">↗</span></span></div>`, url, "resource-card" + (i === 1 ? " resource-card-trade" : ""))).join("")}</div>`;
+const resourceCards = (items, primary = false) => `<div class="resource-cards${primary ? " resource-cards-primary" : ""}">${items.map(([name, description, url], i) => {
+  const heading = name === MAP_NAME ? `<h3 class="atlas-title">${atlasLockup}</h3>` : `<h3>${name}</h3>`;
+  return a(`${resourceCardMedia(i)}<div class="resource-card-content"><span class="resource-number">${String(i + 1).padStart(2, "0")} / ${i === 1 ? "Trade & logistics" : i === 0 ? "Industry calendar" : "Funding resources"}</span>${heading}<p>${description}</p><span class="resource-action">Explore <span aria-hidden="true">↗</span></span></div>`, url, "resource-card" + (i === 1 ? " resource-card-trade" : ""));
+}).join("")}</div>`;
 const row = (n, p, u) =>
   a(
     `<span><strong>${n}</strong><small>${p}</small></span><span class="arrow">↗</span>`,
@@ -297,7 +301,7 @@ const pages = {
       "coal",
       btn("Open " + MAP_NAME, MAP + "index.html"),
     ) +
-    wrap(`<div class="trade-overview-art"><figure class="nha-trade-photo"><img src="${esc(mediaURL(window.NHAMedia.chapters[3].still))}" alt="Container ship and loading cranes at a cargo terminal" loading="lazy"><figcaption>International trade &amp; logistics</figcaption></figure><div>${tag("A global perspective")}<h2>${MAP_NAME}</h2><p>${MAP_DESCRIPTION}</p>${btn("Open the trade map", MAP + "index.html")}</div></div>`, "coal trade-overview") +
+    wrap(`<div class="trade-overview-art"><figure class="nha-trade-photo"><img src="${esc(mediaURL(window.NHAMedia.chapters[3].still))}" alt="Container ship and loading cranes at a cargo terminal" loading="lazy"><figcaption>International trade &amp; logistics</figcaption></figure><div>${tag("A global perspective")}<h2 class="atlas-title">${atlasLockup}</h2><p>${MAP_DESCRIPTION}</p>${btn("Open the trade map", MAP + "index.html")}</div></div>`, "coal trade-overview") +
     wrap(
       `<div class="split"><div>${tag("U.S. domestic exports  /  Jan–Oct 2026")}<h2>$20,581,275</h2><p>21 destinations across four Schedule B categories covering hemp seeds, raw or retted hemp, other unspun hemp and yarn. These Census figures exclude re-exports and cover only part of the market.</p>${btn("Trade report • review PDF", "assets/trade.pdf")}</div><div>${rows(
         [

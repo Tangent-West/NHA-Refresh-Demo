@@ -1,0 +1,73 @@
+/* One Atlas wordmark for the map header and the site's Atlas features. */
+.atlas-name {
+  position:absolute;
+  inline-size:1px;
+  block-size:1px;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+.atlas-lockup {
+  display:inline-flex;
+  align-items:center;
+  gap:.34em;
+  vertical-align:middle;
+  color:var(--nha-ivory);
+  font:750 var(--atlas-word-size,clamp(32px,6.2vw,64px))/1 var(--nha-font-sans);
+  letter-spacing:-.04em;
+  white-space:nowrap;
+}
+
+.atlas-lockup img {
+  display:block;
+  inline-size:2.9em;
+  block-size:auto;
+  flex:none;
+}
+
+.atlas-word {
+  display:flex;
+  align-items:center;
+  min-block-size:1.2em;
+  padding-inline-start:.34em;
+  border-inline-start:1px solid var(--nha-lime);
+}
+
+#main .trade-overview .atlas-title {
+  --atlas-word-size:clamp(27px,4.5vw,49px);
+}
+
+#main .resource-card h3.atlas-title {
+  --atlas-word-size:clamp(20px,2.2vw,31px);
+  max-width:none;
+}
+
+#map-main .mapHeading.atlas-heading {
+  display:block;
+}
+
+.atlas-banner {
+  padding:clamp(20px,3.5vw,42px);
+  background:var(--nha-photography-dark);
+  color:var(--nha-ivory);
+}
+
+#map-main .atlas-banner .atlas-description {
+  margin:12px 0 0;
+  color:#dce7dd;
+}
+
+#map-main .atlas-heading > .jump {
+  display:flex;
+  flex-wrap:wrap;
+  margin-block-start:12px;
+}
+
+@media print {
+  .atlas-lockup { display:none; }
+  .atlas-name { position:static; clip-path:none; margin:0; white-space:normal; }
+  .atlas-banner { padding:0; background:none; }
+  #map-main .atlas-banner .atlas-description { color:var(--nha-muted); }
+}
