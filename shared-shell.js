@@ -39,7 +39,7 @@
     if (isMap) {
       const context = document.createElement('div');
       context.className = 'nha-shell nha-shell-map-context';
-      context.innerHTML = `${link('← Industry Resources', config.page('resources'), 'nha-shell-back')}<a class="nha-shell-map-title" href="${esc(config.map)}">Hemp Supply &amp; Trade Map <span class="nha-shell-beta">BETA</span></a><button type="button" class="nha-shell-print">Print</button>`;
+      context.innerHTML = `${link('← Industry Resources', config.page('resources'), 'nha-shell-back')}<a class="nha-shell-map-title" href="${esc(config.map)}">${esc(config.mapName)} <span class="nha-shell-beta">BETA</span></a><button type="button" class="nha-shell-print">Print</button>`;
       notice.after(context);
       context.querySelector('.nha-shell-print').addEventListener('click', () => window.print());
     }

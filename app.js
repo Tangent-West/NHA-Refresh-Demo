@@ -295,9 +295,9 @@ const pages = {
       "Explore the markets buying American hemp and the routes that could serve them.",
       "Trade & exports",
       "coal",
-      btn("Open the Supply & Trade Map", MAP + "index.html"),
+      btn("Open " + MAP_NAME, MAP + "index.html"),
     ) +
-    wrap(`<div class="trade-overview-art"><figure class="nha-trade-photo"><img src="${esc(mediaURL(window.NHAMedia.chapters[3].still))}" alt="Container ship and loading cranes at a cargo terminal" loading="lazy"><figcaption>International trade &amp; logistics</figcaption></figure><div>${tag("A global perspective")}<h2>From U.S. suppliers<br><em>to world markets.</em></h2><p>Explore the map, then compare actual facilities and freight options. Port footage illustrates logistics, rather than a particular hemp shipment.</p>${btn("Explore the interactive map", MAP + "index.html")}</div></div>`, "coal trade-overview") +
+    wrap(`<div class="trade-overview-art"><figure class="nha-trade-photo"><img src="${esc(mediaURL(window.NHAMedia.chapters[3].still))}" alt="Container ship and loading cranes at a cargo terminal" loading="lazy"><figcaption>International trade &amp; logistics</figcaption></figure><div>${tag("A global perspective")}<h2>${MAP_NAME}</h2><p>${MAP_DESCRIPTION}</p>${btn("Open the trade map", MAP + "index.html")}</div></div>`, "coal trade-overview") +
     wrap(
       `<div class="split"><div>${tag("U.S. domestic exports  /  Jan–Oct 2026")}<h2>$20,581,275</h2><p>21 destinations across four Schedule B categories covering hemp seeds, raw or retted hemp, other unspun hemp and yarn. These Census figures exclude re-exports and cover only part of the market.</p>${btn("Trade report • review PDF", "assets/trade.pdf")}</div><div>${rows(
         [

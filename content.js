@@ -1,5 +1,7 @@
 const NHA = "https://nationalhempassociation.org/",
   MAP = "hemp-supply-trade-map/",
+  MAP_NAME = "NHA | Atlas",
+  MAP_DESCRIPTION = "Explore hemp suppliers, processors, and export routes.",
   signup =
     "https://visitor.r20.constantcontact.com/d.jsp?f=11fb4f59-ead4-438a-b7ff-c55b7be4d3c6&llr=vve56arab&m=1117796635317&p=oi&sit=ppdva98ib";
 const channels = {
@@ -135,7 +137,7 @@ const links = {
   ],
   "Industry tools": [
     ["Events", "#events"],
-    ["Supply & Trade Map", MAP + "index.html"],
+    [MAP_NAME, MAP + "index.html"],
     ["Grant Matrix", "#grants"],
     ["Business directory", "#directory"],
     ["Banking & capital", "#finance"],
@@ -180,8 +182,8 @@ const orgs = [
 const resourceLinks = [
   ["Events", "Browse 2027 field days, conferences and trade shows.", "#events"],
   [
-    "Hemp Supply & Trade Map",
-    "Compare routes and facilities, including the IND HEMP demonstration.",
+    MAP_NAME,
+    MAP_DESCRIPTION,
     MAP + "index.html",
   ],
   [

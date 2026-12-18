@@ -87,6 +87,7 @@ body.nha-map-page {
   body.nha-map-page main > p:not(.jump) { max-width:79ch; color:var(--nha-muted); font-size:16px; line-height:1.65; }
   body.nha-map-page main .mapHeading { margin:0 0 20px; gap:12px 28px; align-items:baseline; }
   body.nha-map-page main .mapHeading h1 { margin:0; }
+  body.nha-map-page main .atlas-description { margin:8px 0 0; color:var(--nha-muted); }
   body.nha-map-page main .bidHeading { padding:0 0 22px; align-items:baseline; }
   body.nha-map-page main .bidHeading h1,
   body.nha-map-page main .recordHead h1 { margin-bottom:0; }

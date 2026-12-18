@@ -4,9 +4,11 @@
   const url = (path = '') => new URL(path, root).href;
   const page = (name = 'home') => url('index.html#' + name);
   const live = 'https://nationalhempassociation.org/';
+  const map = url('hemp-supply-trade-map/');
+  const mapName = 'NHA | Atlas';
   window.NHASite = Object.freeze({
     root: root.href, url, page,
-    map: url('hemp-supply-trade-map/'),
+    map, mapName,
     signup: 'https://visitor.r20.constantcontact.com/d.jsp?f=11fb4f59-ead4-438a-b7ff-c55b7be4d3c6&llr=vve56arab&m=1117796635317&p=oi&sit=ppdva98ib',
     navigation: [
       ['Policy', 'policy'], ['Trade', 'trade'], ['Research & reports', 'research'],
@@ -20,7 +22,7 @@
         ['Media Contact', page('media')], ['Contact NHA', page('contact')],
       ],
       trade: [
-        ['Hemp Supply & Trade Map', url('hemp-supply-trade-map/')],
+        [mapName, map],
         ['Port & freight routes', url('hemp-supply-trade-map/ports.html')],
         ['International markets', url('hemp-supply-trade-map/trade.html')],
       ],
@@ -29,7 +31,7 @@
         ['News & coverage', page('news')],
       ],
       resources: [
-        ['Events', page('events')], ['Hemp Supply & Trade Map', url('hemp-supply-trade-map/')],
+        ['Events', page('events')], [mapName, map],
         ['Grant Matrix', page('grants')], ['Business directory', page('directory')],
         ['Banking & capital', page('finance')], ['Seed & genetics', url('hemp-supply-trade-map/seed.html')],
       ],
@@ -46,7 +48,7 @@
         ['Member login', live + 'wp-admin/'], ['Join NHA', page('join')], ['Gallery', page('gallery')], ['Contact us', page('contact')],
       ],
       'Industry tools': [
-        ['Events', page('events')], ['Supply & Trade Map', url('hemp-supply-trade-map/')],
+        ['Events', page('events')], [mapName, map],
         ['Grant Matrix', page('grants')], ['Business directory', page('directory')],
         ['Banking & capital', page('finance')], ['Seed & genetics', url('hemp-supply-trade-map/seed.html')],
       ],
