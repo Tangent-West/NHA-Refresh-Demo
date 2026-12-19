@@ -9,12 +9,10 @@
   const canonicalPath = (path) => path.replace(/\/index\.html$/, '/');
   const external = (href) => /^https?:/.test(href) && new URL(href).origin !== location.origin;
   const link = (label, href, cls = '') => `<a class="${cls}" href="${esc(href)}"${external(href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a>`;
-  // Local Font Awesome Free brand symbols; attribution and exact source paths are in assets/.
-  const socialIcons = { LinkedIn: 'linkedin', Instagram: 'instagram', Facebook: 'facebook', X: 'x', YouTube: 'youtube' };
   const socialLink = (name, href) => {
-    const symbol = socialIcons[name];
-    if (!symbol) return link(name, href);
-    return `<a class="nha-shell-social-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc('NHA on ' + name + ' (opens in a new tab)')}" title="${esc(name)}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="${esc(config.url('assets/social-icons.svg#' + symbol))}"></use></svg><span class="nha-shell-sr-only">${esc(name)}</span></a>`;
+    const icon = window.renderNhaSocialIcon?.(name);
+    if (!icon) return link(name, href);
+    return `<a class="nha-shell-social-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc('NHA on ' + name + ' (opens in a new tab)')}" title="${esc(name)}">${icon}</a>`;
   };
   const mast = document.getElementById('mast');
   const foot = document.getElementById('foot');

@@ -49,25 +49,55 @@
 }
 
 .atlas-banner {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-block-size:clamp(195px,19vw,270px);
   padding:clamp(20px,3.5vw,42px);
-  background:var(--nha-photography-dark);
+  background:
+    linear-gradient(90deg, rgb(13 33 26 / .97), rgb(13 33 26 / .88) 38%, rgb(13 33 26 / .34) 68%, rgb(13 33 26 / .08)),
+    var(--nha-photography-dark) url('assets/atlas-harvest.webp') 61% 42% / cover no-repeat;
   color:var(--nha-ivory);
 }
 
 #map-main .atlas-banner .atlas-description {
+  max-inline-size:52%;
   margin:12px 0 0;
   color:#dce7dd;
 }
 
-#map-main .atlas-heading > .jump {
+#map-main .atlas-heading-details {
   display:flex;
   flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px 20px;
   margin-block-start:12px;
 }
 
+#map-main .atlas-heading-details .jump { display:flex; flex-wrap:wrap; }
+.atlas-photo-credit {
+  color:var(--nha-muted);
+  font:500 12px/1.4 var(--nha-font-sans);
+  letter-spacing:0;
+  text-transform:none;
+}
+
+@media (max-width:760px) {
+  .atlas-banner {
+    justify-content:flex-start;
+    min-block-size:218px;
+    background-image:
+      linear-gradient(180deg, rgb(13 33 26 / .95), rgb(13 33 26 / .84) 48%, rgb(13 33 26 / .52) 66%, rgb(13 33 26 / .15)),
+      url('assets/atlas-harvest.webp');
+    background-position:61% 21%;
+  }
+  #map-main .atlas-banner .atlas-description { max-inline-size:none; }
+}
+
 @media print {
-  .atlas-lockup { display:none; }
+  .atlas-lockup, .atlas-photo-credit { display:none; }
   .atlas-name { position:static; clip-path:none; margin:0; white-space:normal; }
-  .atlas-banner { padding:0; background:none; }
+  .atlas-banner { min-block-size:0; padding:0; background:none; }
   #map-main .atlas-banner .atlas-description { color:var(--nha-muted); }
 }

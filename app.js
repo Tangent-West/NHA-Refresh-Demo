@@ -67,8 +67,10 @@ const rows = (l) => l.map((v) => row(...v)).join("");
 const groups = Object.entries(links).filter(([name]) => name !== "Review").map(
   ([n, l]) => `<div><h3>${n}</h3>${l.map((v) => a(...v)).join("")}</div>`,
 );
-const socialSymbols = {LinkedIn: "linkedin", Instagram: "instagram", Facebook: "facebook", X: "x", YouTube: "youtube"};
-const social = Object.entries(channels).map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="NHA on ${esc(name)} (opens in a new tab)" title="${esc(name)}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/social-icons.svg#${socialSymbols[name]}"></use></svg><span class="sr-only">${esc(name)}</span></a>`).join("");
+const social = Object.entries(channels).map(([name, url]) => {
+  const icon = window.renderNhaSocialIcon?.(name);
+  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="NHA on ${esc(name)} (opens in a new tab)" title="${esc(name)}">${icon || esc(name)}</a>`;
+}).join("");
 const contact = `<p>1629 K Street, Suite 300<br>Washington, DC 20006</p>${a("(202) 810-4179", "tel:+12028104179")}${a("info@nationalhempassociation.org", "mailto:info@nationalhempassociation.org")}`;
 // Shared masthead and footer are rendered by shared-shell.js.
 document.addEventListener("click", (e) => {

@@ -4,6 +4,7 @@ Font Awesome Free 7.3.1 by Fonticons, Inc. (https://fontawesome.com).
 Icons are licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 Original attribution comments, viewBoxes and path data are retained in social-icons.svg.
 The SVG containers were changed to symbol elements for a local SVG sprite.
+The website also embeds the same viewBoxes and paths directly through social-icons.js.
 Brand trademarks belong to their respective owners. Their use here identifies the linked services; no endorsement is implied.
 
 Official source files and Git blob identifiers:
